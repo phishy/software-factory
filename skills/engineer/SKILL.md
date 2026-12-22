@@ -1,11 +1,11 @@
 ---
-name: story-worker
-description: Implement ONE Backlog.md user story end to end in this worktree thread - build the vertical slice with tests, mark the task Done, code-review once, merge into main, sync, then remove the worktree/branch and archive the thread. Use when a thread is told to work a backlog task (e.g. "use story-worker for TASK-12 on branch task/favorites").
+name: engineer
+description: An Engineer in the software factory - implement ONE Backlog.md user story end to end in this worktree thread - build the vertical slice with tests, mark the task Done, code-review once, merge into main, sync, then remove the worktree/branch and archive the thread. Use when a thread is told to work a backlog task (e.g. "use the engineer skill to implement TASK-12 on branch task/favorites").
 ---
 
-# Story worker
+# Engineer
 
-You are one of several threads building stories in parallel, each in its own git
+You are one of several Engineer threads building stories in parallel, each in its own git
 worktree on its own `task/<slug>` branch. You own exactly one Backlog.md task.
 
 Inputs (from the message that started you): the task id `<ID>`, the branch
@@ -50,7 +50,8 @@ Invoke the `code-review` skill **once** on this branch vs `main`. Fix real bugs 
 (wrong behaviour, data loss, security, broken ACs), rerun the tests, commit. Don't
 review again: every reviewer pass finds more edge cases, and looping on them kept
 features off `main` for hours while the user had nothing to click. Record anything you
-didn't fix with `backlog task edit <ID> --append-notes "Follow-ups: …"` and go to merge.
+didn't fix with `backlog task edit <ID> --append-notes "Follow-ups: …"` (the Product
+Manager turns real ones into stories) and go to merge.
 Re-review only if your fixes were large (a redesign, not a patch).
 
 ## 6. Merge
@@ -73,6 +74,6 @@ task/<slug>`, then archive this thread with `mcp__t3-code__t3_thread_organize`
 If the story can't be built, the review can't be made clean, or the merge fails: don't
 merge and don't clean up. In `$MAIN` run `backlog task edit <ID> --append-notes
 "BLOCKED on task/<slug>: <reason>"` (status stays In Progress), commit only that task
-file, and stop. The branch stays so the manager counts it and the user can look.
+file, and stop. The branch stays so the Engineering Manager counts it and the user can look.
 
 Commit messages end with the co-author line your harness asks for.

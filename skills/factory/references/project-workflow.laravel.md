@@ -3,8 +3,8 @@
 ## Parallel story work
 
 Stories are built in parallel, one top-level T3 thread per story, each in its own git
-worktree on a `task/<slug>` branch (skills: `story-loop` manages, `story-worker`
-implements, `backlog-stories` writes the backlog). Never use subagents or
+worktree on a `task/<slug>` branch (the software-factory plugin: `factory` starts it, `product-manager` writes stories,
+`engineering-manager` launches threads, `engineer` builds one story). Never use subagents or
 `delegate_task` for story work. Each merge into `main` should leave something the user
 can click in the running dev app (here: http://localhost:8000).
 

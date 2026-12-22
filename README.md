@@ -1,9 +1,16 @@
 # software-factory
 
-A starting kit for building an app with agents. You keep the backlog as user stories in
-[Backlog.md](https://github.com/MrLesk/Backlog.md). A manager loop gives each story its
-own T3 thread and git worktree. Each story thread builds a usable vertical slice,
-reviews it once, merges it into `main` and cleans up after itself.
+Install the plugin in a repo and run `/factory`. It sets up a backlog of user stories,
+then runs a small product team of agents that keeps shipping a working app to `main`.
+
+| Role | Skill | What it does | Runs as |
+|---|---|---|---|
+| **Product Manager** | `product-manager` | Decides what to build: writes the spec, invents ideas once the spec runs out, turns them into stories, and files follow-ups from merged work. | A loop every 20 minutes |
+| **Engineering Manager** | `engineering-manager` | Decides who builds what, when: keeps N stories in flight and launches one Engineer thread and git worktree per story. | A loop every minute |
+| **Engineer** | `engineer` | Builds one story as a vertical slice with tests, reviews once, merges into `main`, syncs, then removes its worktree and archives its thread. | One T3 thread per story |
+
+Your session is the factory floor: it runs both loops, and you can watch each Engineer
+in the sidebar.
 
 ## Install
 
@@ -12,77 +19,83 @@ reviews it once, merges it into `main` and cleans up after itself.
 /plugin install software-factory@software-factory
 ```
 
-## Skills
+Then, in the repo:
 
-### Workflow
-| Skill | What it does |
-|---|---|
-| `backlog-stories` | Writes the backlog as user stories: an "I can …" title, behaviour acceptance criteria, a spec pointer, labels and dependencies. Also sets up Backlog.md and imports a markdown checklist. |
-| `story-loop` | The manager. Every minute it keeps up to N stories in flight, each in its own top-level T3 thread and worktree, never a subagent. Start, pause and resume it here. |
-| `story-worker` | What each story thread does: builds the slice with tests, marks the task Done, reviews once, merges into `main`, syncs, removes the worktree and archives the thread. |
+```
+/factory
+```
 
-### Quality
-| Skill | What it does |
-|---|---|
-| `phishy-testing` | Unit and feature tests for every change; browser tests only for a short list of critical flows. |
-| `phishy-test-health` | Keeps the suite fast and worth running. |
-| `phishy-scenarios` | Named, realistic app states shared by dev logins, browser tests, docs screenshots and videos. |
-| `phishy-docs` | Keeps user docs current, with light and dark screenshots taken from scenarios. |
-| `phishy-marketing-videos` | Product videos recorded from the real app and composed with Remotion. |
-| `phishy-spaghetti-check` | Asks whether a behavior still lives in one place. It diagnoses only. |
+## What `/factory` does
+
+1. **Preflight.** Checks for git, T3 Code's thread tools and the `backlog` CLI.
+2. **Setup.** Adds only what's missing, and never overwrites anything:
+   - Backlog.md and its rules doc;
+   - a spec (the Product Manager asks you for a one-line idea if the repo doesn't say
+     what it's for);
+   - stack decisions;
+   - a **Project workflow** section in `CLAUDE.md`.
+
+   It commits all of this on `main`.
+3. **Core stories.** The Product Manager writes the core stories: the smallest app that
+   does the main thing, sliced so the very first merge shows a screen.
+4. **Loops.** Starts both loops and launches the first Engineers.
+
+Other commands:
+- **`/factory status`:** what's in flight, merged, blocked and next.
+- **`/factory pause`:** stops new work; running Engineers finish and merge.
+- **`/factory resume`:** starts the loops again.
+
+You can steer at any time by editing the spec or the backlog (`backlog browser`). To
+veto an invented idea, delete its spec section or tasks.
 
 ## Principles
 
-These are built into the skills:
-
 - **A story is a vertical slice.** When it merges, a user can do something new in the
-  running app. Never "schema now, UI later". If a story's acceptance criteria are
-  backend-only, it still ships the minimal UI.
+  running app. Never "schema now, UI later".
 - **Progress means something you can click.** Prefer stories that end in a screen, and
   keep the dev app synced and seeded after every merge.
-- **One thread and one worktree per story.** Each story is visible in the sidebar and
-  can be steered or archived on its own. Never use subagents for story work.
+- **One thread and one worktree per Engineer.** Never use subagents for story work.
 - **Review once, then ship.** Every extra review pass finds more edge cases. Fix the
   real bugs, note the rest as follow-ups, and merge.
+- **Roles don't overlap.** Only the Product Manager writes stories, only the Engineering
+  Manager launches Engineers, and only Engineers write app code.
 - **Write rules down, not in chat.** Backlog rules live in
   `backlog/docs/How-to-work-this-backlog.md`, decisions in `backlog/decisions/`, and
   project commands in `CLAUDE.md`.
 
-## Adopting in a repo
+## Supporting skills
 
-1. Install the plugin (above), or copy `skills/` into the repo's `.claude/skills/`.
-2. Add a **Project workflow** section to the repo's `CLAUDE.md` (and `AGENTS.md`, if
-   used). The skills read these headings:
-   - **Parallel story work**
-   - **Set up a fresh worktree**
-   - **Backlog**
-   - **After merging (or pulling) into any branch**
-
-   [`templates/CLAUDE.project-workflow.laravel.md`](templates/CLAUDE.project-workflow.laravel.md)
-   is a filled-in Laravel example.
-3. Optionally add a post-merge hook that syncs dependencies and the database:
-   [`templates/githooks/post-merge.laravel`](templates/githooks/post-merge.laravel).
-   Install it as `.githooks/post-merge` and run `git config core.hooksPath .githooks`.
-4. Set up Backlog.md and write the stories with `backlog-stories`.
-5. Say "start building", and `story-loop` takes over.
+| Skill | What it does |
+|---|---|
+| `backlog-stories` | The story format both managers and the Engineer follow. It also sets up Backlog.md and imports a markdown checklist such as `TASKS.md`. |
+| `phishy-testing` | Unit and feature tests for every change; browser tests only for a short list of critical flows. |
+| `phishy-test-health` | Keeps the test suite fast and worth running. |
+| `phishy-scenarios` | Named, realistic app states shared by dev logins, browser tests, docs screenshots and videos. |
+| `phishy-docs` | Keeps user docs current, with light and dark screenshots. On Mintlify, it uses Mintlify's own skill, MCP and CLI. |
+| `phishy-marketing-videos` | Product videos recorded from the real app and composed with Remotion. |
+| `phishy-spaghetti-check` | Asks whether a behavior still lives in one place. It diagnoses only. |
 
 ## MCP servers
 
-The plugin adds one MCP server: `mintlify-docs` (`https://mintlify.com/docs/mcp`). It
-searches Mintlify's public docs and needs no sign-in.
+The plugin adds `mintlify-docs` (`https://mintlify.com/docs/mcp`). It searches
+Mintlify's public docs and needs no sign-in.
 
-For a project whose docs are on Mintlify, `phishy-docs` points the agent to Mintlify's
-own tooling:
-- the official `mintlify` skill;
-- `mint agent setup --agent claude-code`, which adds the authenticated `mintlify` MCP
-  for editing pages and navigation;
-- `mint instructions`, for current step-by-step guidance.
+## Templates
 
-These are linked, not copied, so they stay current.
+Both live in the `factory` skill so they work when the plugin is installed.
+
+
+- [`skills/factory/references/project-workflow.laravel.md`](skills/factory/references/project-workflow.laravel.md)
+  is a filled-in **Project workflow** section for a Laravel app. `/factory` writes one
+  like it for whatever stack it detects.
+- [`skills/factory/references/post-merge.laravel`](skills/factory/references/post-merge.laravel) is an
+  optional hook that syncs dependencies and the database after each merge. Install it as
+  `.githooks/post-merge` and run `git config core.hooksPath .githooks`.
 
 ## Requirements
 
-- T3 Code for thread and worktree orchestration (`t3_thread_launch`,
-  `t3_thread_organize`).
-- The `backlog` CLI: `npm i -g backlog.md`.
-- A `code-review` skill (built into Claude Code).
+- **T3 Code**, for threads and worktrees (`t3_thread_launch`, `t3_thread_organize`).
+- **The `backlog` CLI:** `npm i -g backlog.md`.
+- **A `code-review` skill**, which is built into Claude Code.
+- **The loops are session cron jobs.** Keep the factory session open, and note that they
+  expire after 30 days.
