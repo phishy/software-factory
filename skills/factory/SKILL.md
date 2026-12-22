@@ -109,12 +109,21 @@ Create two recurring `CronCreate` jobs:
 N defaults to 3 for a new repo and 5 once the core has merged, or whatever the user
 asks for. Then run one Engineering Manager tick immediately.
 
+Rename this thread so it's easy to find in the sidebar: `mcp__t3-code__t3_thread_update`
+with `action: "rename"` and title `Factory floor (PM + EM loops)` (omit `threadId`).
+*Why:* the loops run here, not in threads of their own, and users looking for a
+"Product Manager" or "Engineering Manager" thread otherwise find only an auto-generated
+title.
+
 ### 7. Report
 Tell the user:
 - what was set up and committed;
 - the spec and the stack decisions;
 - the first stories;
 - the Engineer threads launched, with links;
+- that the Product Manager and Engineering Manager are loops in **this** thread (now
+  named "Factory floor"), not threads of their own; only Engineers get a thread, one per
+  story, so closing this thread stops the loops;
 - that the loops live only as long as this session, and expire after 30 days;
 - how to steer: "pause the factory", "factory status", and editing the spec or backlog
   directly at any time.

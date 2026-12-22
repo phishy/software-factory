@@ -9,8 +9,9 @@ then runs a small product team of agents that keeps shipping a working app to `m
 | **Engineering Manager** | `engineering-manager` | Decides who builds what, when: keeps N stories in flight and launches one Engineer thread and git worktree per story. | A loop every minute |
 | **Engineer** | `engineer` | Builds one story as a vertical slice with tests, reviews once, merges into `main`, syncs, then removes its worktree and archives its thread. | One T3 thread per story |
 
-Your session is the factory floor: it runs both loops, and you can watch each Engineer
-in the sidebar.
+Your session is the factory floor: it runs both loops, so the Product Manager and
+Engineering Manager don't get threads of their own. `/factory` renames it
+"Factory floor (PM + EM loops)", and you can watch each Engineer in the sidebar.
 
 ## Install
 
