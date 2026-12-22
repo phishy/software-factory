@@ -35,6 +35,10 @@ Files you own:
    skill's `references/default-stack.md` and record the choices as accepted decisions.
    The first core story scaffolds the app with that stack (for Laravel: `laravel new`
    with the chosen starter kit), so its first merge already shows a login and a layout.
+   Give that story an acceptance criterion that the root URL shows the product's own
+   home page (its name, a one-line pitch, Log in and Register; signed-in users go to the
+   main screen), not the framework's welcome page. *Why:* starter kits ship a branded
+   welcome page, and users opening the app saw it instead of their product.
 4. Write the core stories, then the first feature stories (see **Writing stories**).
 5. Commit: `Product: kickoff spec and first stories`.
 

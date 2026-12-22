@@ -54,7 +54,8 @@ are already set up and in Engineer worktrees.
    It commits all of this on `main`.
 5. **Core stories.** The Product Manager writes the core stories: the smallest app that
    does the main thing. The first one scaffolds the app with the chosen
-   starter kit, so the very first merge already shows a login and a layout.
+   starter kit, so the very first merge already shows the product's own home page, a
+   login and a layout (not the framework's welcome page).
 6. **Loops.** Starts both loops and launches the first Engineers.
 
 Other commands:

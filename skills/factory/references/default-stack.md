@@ -16,7 +16,9 @@ detects the stack instead of asking.
 - **Scaffolding.** The first core story creates the app with `laravel new` and the
   matching starter kit. Run `laravel new --help` for the current non-interactive flags.
   The starter kit brings authentication, a layout, Tailwind and the component library,
-  so the first merge already shows a screen.
+  so the first merge already shows a screen. The same story replaces the kit's
+  Laravel welcome page with the product's own home page (name, one-line pitch, Log in
+  and Register; signed-in users are redirected to the main screen).
 - **Postgres in production with SQLite locally.**
   - Local setup stays zero-config: no Docker or database server needed.
   - Write portable queries through Eloquent and the query builder. Avoid
