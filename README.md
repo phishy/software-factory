@@ -89,8 +89,12 @@ veto an invented idea, delete its spec section or tasks.
   against Vercel's
   [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines),
   covering accessibility, forms, loading, empty and error states, layout shift and touch
-  targets. The Engineer fixes what users would feel and notes the rest, and the Product
-  Manager turns those notes into polish stories.
+  targets. It also gets a usability check with
+  [`ux-heuristics`](https://www.skills.sh/wondelai/skills/ux-heuristics): is it
+  self-evident, are labels clear, is there feedback and undo? The Engineer fixes what
+  users would feel and notes the rest. The Product Manager turns those notes into polish
+  stories. It also runs a scored usability audit of the whole app once the core merges,
+  and again every 10 stories.
 - **Review once, then ship.** Every extra review pass finds more edge cases. Fix the
   real bugs, note the rest as follow-ups, and merge.
 - **Roles don't overlap.** Only the Product Manager writes stories, only the Engineering
@@ -105,6 +109,7 @@ veto an invented idea, delete its spec section or tasks.
 |---|---|
 | `backlog-stories` | The story format both managers and the Engineer follow. It also sets up Backlog.md and imports a markdown checklist such as `TASKS.md`. |
 | `web-design-guidelines` (Vercel, installed into each project by `/factory`) | The UX checklist the Engineer runs on UI changes. Without it, the Engineer fetches the guidelines directly. |
+| `ux-heuristics` (wondelai, installed into each project by `/factory`) | Usability: Krug's laws, Nielsen's 10 heuristics, severity ratings, dark patterns. Used in the Engineer's UX pass and the Product Manager's audits. |
 | `phishy-testing` | Unit and feature tests for every change; browser tests only for a short list of critical flows. |
 | `phishy-test-health` | Keeps the test suite fast and worth running. |
 | `phishy-scenarios` | Named, realistic app states shared by dev logins, browser tests, docs screenshots and videos. |

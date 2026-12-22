@@ -58,6 +58,14 @@ Interface Guidelines before you mark it Done:
   - layout shift;
   - touch targets on phones;
   - destructive actions without confirm or undo.
+- **Then look at it as a user, using the `ux-heuristics` skill** (Krug and Nielsen):
+  - Is the screen self-evident without explanation?
+  - Do labels and buttons say what they do ("Create project", not "Submit")?
+  - Does every action show feedback, with a way out or undo?
+  - Do errors say how to fix them?
+
+  Fix anything rated major (3) or worse. If the skill isn't installed, ask those four
+  questions yourself.
 - Note the rest with `--append-notes "UX follow-ups: …"`. Like the code review, this
   is one pass, not a loop.
 - If your fixes change how a screen looks, retake its docs screenshots.

@@ -105,11 +105,17 @@ Skip this step if the repo already has a spec. Otherwise:
   - **Docs:** where the docs live, how to preview them and retake screenshots, and the
     rule that every story users can see updates its docs page in the same branch. Until
     the docs story merges, say which story sets them up.
-- **UX guidelines:** if the app has a UI, install Vercel's guidelines skill into the
-  project so every Engineer can use it: `npx skills@latest add
-  https://github.com/vercel-labs/agent-skills --skill web-design-guidelines --agent
-  claude-code` (project scope; add `codex` too if the team uses Codex). Commit the installed files. If the install fails, carry
-  on: the `engineer` skill falls back to fetching the guidelines directly.
+- **UX skills:** if the app has a UI, install two skills into the project (project
+  scope; `--agent claude-code`, plus `codex` if the team uses Codex), then commit the
+  installed files:
+  - `npx skills@latest add https://github.com/vercel-labs/agent-skills --skill
+    web-design-guidelines`: a code-level checklist (accessibility, forms, states, layout
+    shift);
+  - `npx skills@latest add https://github.com/wondelai/skills --skill ux-heuristics`:
+    usability (Krug's laws, Nielsen's 10 heuristics, severity ratings, dark patterns).
+
+  If an install fails, carry on. The `engineer` skill falls back to fetching the
+  guidelines directly, and to its own short usability check.
 - Commit all of this on `main` (`Set up the software factory`). Worktrees branch from
   commits, so engineers can't see uncommitted files.
 

@@ -61,7 +61,17 @@ Do as much of this as is needed, then stop. Reply in one line if nothing changed
 3. **Groom.** Fix stories that aren't vertical slices: merge backend-only ones into the
    story that uses them, and split ones with more than about 7 ACs. Add dependencies
    `--dep` misses. Never edit a task that is In Progress or Done.
-4. **Commit** only `backlog/` and the spec: `Product: <what changed>`.
+4. **Usability audit.** Run one when the core stories have all merged, and again after
+   every 10 more merged stories.
+   - Walk the app's main flows in the running app (or by reading the screens if you
+     can't run it) with the `ux-heuristics` skill.
+   - Score it out of 10, and record the date, score and top issues in
+     `backlog/docs/ux-audit.md`.
+   - File each issue rated major (3) or worse as a story labelled `ux`, with the
+     heuristic it breaks and the fix.
+   - Batch small issues per screen into one "polish <screen>" story.
+   - Never file a dark pattern as an idea.
+5. **Commit** only `backlog/` and the spec: `Product: <what changed>`.
 
 ## Inventing ideas
 When the spec has run out, add **one** new feature per tick:
