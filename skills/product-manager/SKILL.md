@@ -16,12 +16,16 @@ Files you own:
   must not undo.
 
 ## Kickoff (no spec yet)
-1. Learn the idea from what exists: `README`, any docs or notes, the repo name, existing
-   code. If none of these say what the product is, ask the user **once** for a one- or
-   two-sentence idea and who it's for. This is the only blocking question you ask.
+1. Start from the user's own description of the product. The factory asks what they're
+   building, who it's for, what the first version must do, and any constraints. If you
+   were started without the factory, learn what you can from the README, docs, notes and
+   code, then ask those four questions **once** in a single chat message. This is the
+   only blocking question you ask. The user's words win over your guesses. Record
+   anything you had to assume under *Assumptions* in the spec.
 2. Write the spec:
-   - vision, audience, and what's out of scope;
-   - the **core** section: the smallest product that does the main thing end to end;
+   - vision, audience, and what's out of scope (from the user's "must not" answer);
+   - the **core** section: what the user said the first version must do, as the
+     smallest product that does it end to end;
    - 5–10 feature sections, ranked.
 
    Keep each section short: behaviour, edge cases, limits. Use no class or column names.

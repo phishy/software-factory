@@ -29,7 +29,27 @@ Stop and tell the user what's missing if any of these fail:
 - The working tree is clean apart from files you're about to create. If it isn't, ask
   before committing anyone else's changes.
 
-### 2. Stack (new projects ask, existing apps detect)
+### 2. Product (what are we building?)
+Skip this step if the repo already has a spec. Otherwise:
+
+- **If the repo already describes the product** (a README, notes, existing code), write a
+  three- or four-line summary of what you think it is and ask the user to confirm or
+  correct it.
+- **Otherwise ask in chat, in one message.** These are free-text answers, so don't use
+  `AskUserQuestion`. Wait for the reply before going on.
+  1. **What are you building?** One or two sentences.
+  2. **Who is it for?** The main user, and what they're trying to get done.
+  3. **What must the first version do?** The one or two things that make it useful.
+     This becomes the core.
+  4. **Anything to know?** Things it must *not* be or do, products you like or want to
+     beat, designs, deadlines, integrations. Optional.
+- **Short answers are fine.** Fill gaps with sensible assumptions and list them in the
+  spec under *Assumptions*. Don't ask follow-up rounds.
+- **Hand the answers to the Product Manager's Kickoff** (step 4), which writes the spec
+  from them. The answers can also shape the stack questions: for example, a public API
+  product suggests "API only", and a mobile-first product affects the frontend.
+
+### 3. Stack (new projects ask, existing apps detect)
 - **Existing app** (there's a `composer.json`, `package.json`, etc.): detect the stack
   from the repo and ask nothing. Record what you find as accepted decisions if
   `backlog/decisions/` doesn't cover it yet.
@@ -52,14 +72,14 @@ Stop and tell the user what's missing if any of these fail:
 - **Don't scaffold here.** Creating the app (`laravel new` with the chosen starter kit) is
   the first core story, built by an Engineer like any other.
 
-### 3. Set up the repo (only what's missing; never overwrite)
+### 4. Set up the repo (only what's missing; never overwrite)
 - **Backlog:** run `backlog init "<project name>" --defaults` if there's no `backlog/`.
   Add the rules doc from the `backlog-stories` skill
   (`references/how-to-work-this-backlog.md`) as `backlog/docs/How-to-work-this-backlog.md`,
   with the spec filename filled in.
 - **Spec:** find the product spec (`PRD.md`, `SPEC.md`, `docs/spec*`). If there's none,
-  the Product Manager writes one: run its **Kickoff**.
-- **Stack:** follow the **Stack** step below before writing the spec's core stories.
+  the Product Manager writes one: run its **Kickoff** with the answers from step 2 and
+  the stack from step 3.
 - **Project workflow:** if `CLAUDE.md` (and `AGENTS.md`, if present) has no
   `# Project workflow` section, write one with these four headings, filled in for the
   detected stack. [references/project-workflow.laravel.md](references/project-workflow.laravel.md)
@@ -76,12 +96,12 @@ Stop and tell the user what's missing if any of these fail:
 - Commit all of this on `main` (`Set up the software factory`). Worktrees branch from
   commits, so engineers can't see uncommitted files.
 
-### 4. Fill the backlog
+### 5. Fill the backlog
 If there are fewer than 3 `To Do` stories, run one Product Manager tick now. The first
 stories must be the **core**: the smallest app that runs and does the main thing,
 sliced so the first merge already shows a screen.
 
-### 5. Start the loops
+### 6. Start the loops
 Create two recurring `CronCreate` jobs:
 - `*/20 * * * *`: `Run one tick of the product-manager skill in <main checkout>.`
 - `* * * * *`: `Run one tick of the engineering-manager skill in <main checkout> (max <N> in flight).`
@@ -89,7 +109,7 @@ Create two recurring `CronCreate` jobs:
 N defaults to 3 for a new repo and 5 once the core has merged, or whatever the user
 asks for. Then run one Engineering Manager tick immediately.
 
-### 6. Report
+### 7. Report
 Tell the user:
 - what was set up and committed;
 - the spec and the stack decisions;
@@ -115,7 +135,7 @@ Keep it to a short table and one or two sentences.
 - If the user says to stop now, interrupt nothing without asking first.
 
 ## Resume
-Run Start step 5, then report.
+Run Start step 6, then report.
 
 ## Rules for the factory floor
 - Only the Product Manager writes the spec and stories. Only the Engineering Manager
