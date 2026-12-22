@@ -47,10 +47,8 @@ local databases.
 ## 4. UX pass (stories that change the UI)
 If the story adds or changes anything a user sees, check it once against the Web
 Interface Guidelines before you mark it Done:
-- Use the `web-design-guidelines` skill on the views and components you changed. If it
-  isn't installed, fetch
-  `https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md`
-  and apply those rules yourself.
+- Use the `web-design-guidelines` skill (bundled with this plugin) on the views and
+  components you changed.
 - **Fix what a user would feel:**
   - accessibility (labels, alt text, focus states, keyboard use, contrast);
   - forms (input types, autocomplete, errors next to the field);
@@ -58,14 +56,13 @@ Interface Guidelines before you mark it Done:
   - layout shift;
   - touch targets on phones;
   - destructive actions without confirm or undo.
-- **Then look at it as a user, using the `ux-heuristics` skill** (Krug and Nielsen):
+- **Then look at it as a user, using the `ux-heuristics` skill** (bundled; Krug and Nielsen):
   - Is the screen self-evident without explanation?
   - Do labels and buttons say what they do ("Create project", not "Submit")?
   - Does every action show feedback, with a way out or undo?
   - Do errors say how to fix them?
 
-  Fix anything rated major (3) or worse. If the skill isn't installed, ask those four
-  questions yourself.
+  Fix anything rated major (3) or worse.
 - Note the rest with `--append-notes "UX follow-ups: …"`. Like the code review, this
   is one pass, not a loop.
 - If your fixes change how a screen looks, retake its docs screenshots.

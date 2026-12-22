@@ -108,8 +108,8 @@ veto an invented idea, delete its spec section or tasks.
 | Skill | What it does |
 |---|---|
 | `backlog-stories` | The story format both managers and the Engineer follow. It also sets up Backlog.md and imports a markdown checklist such as `TASKS.md`. |
-| `web-design-guidelines` (Vercel, installed into each project by `/factory`) | The UX checklist the Engineer runs on UI changes. Without it, the Engineer fetches the guidelines directly. |
-| `ux-heuristics` (wondelai, installed into each project by `/factory`) | Usability: Krug's laws, Nielsen's 10 heuristics, severity ratings, dark patterns. Used in the Engineer's UX pass and the Product Manager's audits. |
+| `web-design-guidelines` (by Vercel, bundled) | The code-level UX checklist the Engineer runs on UI changes. It fetches the latest Web Interface Guidelines each time. |
+| `ux-heuristics` (by Wondel.ai, bundled) | Usability: Krug's laws, Nielsen's 10 heuristics, severity ratings, dark patterns. Used in the Engineer's UX pass and the Product Manager's audits. |
 | `phishy-testing` | Unit and feature tests for every change; browser tests only for a short list of critical flows. |
 | `phishy-test-health` | Keeps the test suite fast and worth running. |
 | `phishy-scenarios` | Named, realistic app states shared by dev logins, browser tests, docs screenshots and videos. |
@@ -151,3 +151,9 @@ them to build apps in their own repo, not here. Test local changes with
 - **The loops:** in Claude Code they're session cron jobs, so keep the factory session
   open (they expire after 30 days). In Codex they're T3 scheduled tasks, which keep
   running until you pause the factory.
+
+## License
+
+MIT; see [LICENSE](LICENSE). The bundled `ux-heuristics` and `web-design-guidelines` skills
+come from other projects under their own MIT licenses: see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
