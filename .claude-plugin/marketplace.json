@@ -1,0 +1,11 @@
+{
+  "name": "software-factory",
+  "owner": { "name": "phishy" },
+  "plugins": [
+    {
+      "name": "software-factory",
+      "source": "./",
+      "description": "Skills and instructions for building software as a backlog of user stories, worked in parallel by agent threads in git worktrees"
+    }
+  ]
+}

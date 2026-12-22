@@ -1,0 +1,30 @@
+#!/bin/sh
+# Runs after `git merge` / `git pull`. Brings dependencies and the local database
+# up to date with whatever the merge brought in. Only runs the steps that are needed.
+# Enable once per clone with: git config core.hooksPath .githooks
+
+changed() {
+    git diff-tree -r --name-only --no-commit-id ORIG_HEAD HEAD 2>/dev/null | grep -qE "$1"
+}
+
+if changed '^composer\.(json|lock)$'; then
+    echo "post-merge: composer files changed, running composer install"
+    composer install --no-interaction --quiet || echo "post-merge: composer install FAILED"
+fi
+
+if changed '^package(-lock)?\.json$'; then
+    echo "post-merge: npm files changed, running npm install"
+    npm install --ignore-scripts --no-audit --no-fund --silent || echo "post-merge: npm install FAILED"
+fi
+
+if changed '^database/migrations/' && [ -f .env ]; then
+    echo "post-merge: migrations changed, running php artisan migrate"
+    php artisan migrate --force --no-interaction || echo "post-merge: migrate FAILED (see above; if a merged migration was edited, run: php artisan migrate:fresh --seed)"
+fi
+
+if changed '^(resources/(css|js)/|vite\.config\.|package(-lock)?\.json$)' && [ -f public/build/manifest.json ]; then
+    echo "post-merge: frontend changed, rebuilding assets"
+    npm run build --silent >/dev/null || echo "post-merge: npm run build FAILED"
+fi
+
+exit 0

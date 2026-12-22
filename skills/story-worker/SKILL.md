@@ -1,0 +1,78 @@
+---
+name: story-worker
+description: Implement ONE Backlog.md user story end to end in this worktree thread - build the vertical slice with tests, mark the task Done, code-review once, merge into main, sync, then remove the worktree/branch and archive the thread. Use when a thread is told to work a backlog task (e.g. "use story-worker for TASK-12 on branch task/favorites").
+---
+
+# Story worker
+
+You are one of several threads building stories in parallel, each in its own git
+worktree on its own `task/<slug>` branch. You own exactly one Backlog.md task.
+
+Inputs (from the message that started you): the task id `<ID>`, the branch
+`task/<slug>`, and any notes about stories running in parallel.
+
+Find the paths once:
+- This worktree: `git rev-parse --show-toplevel`
+- The main checkout: the first entry of `git worktree list` (call it `$MAIN`).
+
+The project's own commands live in `CLAUDE.md`/`AGENTS.md` under **Project workflow**:
+"Set up a fresh worktree" and "After merging". Use those; don't guess.
+
+## 1. Understand the story
+- `backlog task <ID> --plain`: description, PRD/spec pointer, acceptance criteria, deps.
+- Read `backlog/docs/How-to-work-this-backlog.md`, the spec section it points to, and
+  `CLAUDE.md`/`AGENTS.md`.
+- Stay strictly inside this story. Other stories are being built at the same time; don't
+  build their screens, tables or settings "while you're there".
+
+## 2. Set up the worktree
+Run the project's "Set up a fresh worktree" steps. Never commit local env files or
+local databases.
+
+## 3. Build the vertical slice
+- When you're done, a user can actually *do* the thing in the running app: schema +
+  logic + UI/API + tests. If the acceptance criteria are all backend, still ship the
+  minimal UI that makes the behaviour usable, because the user judges progress by what
+  they can click.
+- One feature test (or more) per acceptance criterion; choose test levels with the
+  `phishy-testing` skill. If the story adds a screen, give it demo data the way
+  `phishy-scenarios` describes (or the project's seeder). Run the full suite until green.
+- Never edit a migration that is already on `main`; add a new one.
+- Commit dependency lock files together with the manifest change that caused them.
+
+## 4. Mark the task Done (on this branch)
+`backlog task edit <ID> --check-ac 1 --check-ac 2 … -s Done` (every AC), plus
+`--append-notes "…"` for any spec ambiguity you resolved and how. Commit with the code.
+Don't edit other tasks.
+
+## 5. Review once, then ship
+Invoke the `code-review` skill **once** on this branch vs `main`. Fix real bugs it finds
+(wrong behaviour, data loss, security, broken ACs), rerun the tests, commit. Don't
+review again: every reviewer pass finds more edge cases, and looping on them kept
+features off `main` for hours while the user had nothing to click. Record anything you
+didn't fix with `backlog task edit <ID> --append-notes "Follow-ups: …"` and go to merge.
+Re-review only if your fixes were large (a redesign, not a patch).
+
+## 6. Merge
+1. `git merge main` into your branch. In `backlog/tasks/`, keep main's files plus your
+   task as Done. Run the project's "After merging" sync command and the test suite.
+2. Merge into main from the main checkout: `git -C "$MAIN" merge --no-ff task/<slug>`.
+   Don't push unless the project says to. If uncommitted `backlog/` edits in `$MAIN`
+   block the merge, commit them first (`git -C "$MAIN" add backlog && git -C "$MAIN"
+   commit -m "Update backlog"`). Never commit or discard other uncommitted files there:
+   stop and report instead.
+3. Run the "After merging" sync command in `$MAIN` so the user's dev app and database
+   are current.
+
+## 7. Clean up
+`git -C "$MAIN" worktree remove --force <this worktree>`, `git -C "$MAIN" branch -d
+task/<slug>`, then archive this thread with `mcp__t3-code__t3_thread_organize`
+`{action: "archive"}` (no threadId).
+
+## If you can't finish
+If the story can't be built, the review can't be made clean, or the merge fails: don't
+merge and don't clean up. In `$MAIN` run `backlog task edit <ID> --append-notes
+"BLOCKED on task/<slug>: <reason>"` (status stays In Progress), commit only that task
+file, and stop. The branch stays so the manager counts it and the user can look.
+
+Commit messages end with the co-author line your harness asks for.
