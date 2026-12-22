@@ -29,16 +29,37 @@ Stop and tell the user what's missing if any of these fail:
 - The working tree is clean apart from files you're about to create. If it isn't, ask
   before committing anyone else's changes.
 
-### 2. Set up the repo (only what's missing; never overwrite)
+### 2. Stack (new projects ask, existing apps detect)
+- **Existing app** (there's a `composer.json`, `package.json`, etc.): detect the stack
+  from the repo and ask nothing. Record what you find as accepted decisions if
+  `backlog/decisions/` doesn't cover it yet.
+- **New project** (no app code yet): ask the user, in **one** `AskUserQuestion` call, using
+  the defaults in [references/default-stack.md](references/default-stack.md):
+  - backend;
+  - frontend;
+  - database;
+  - tests.
+
+  Put the default first in each question and mark it "(Recommended)". The user can pick
+  "Other" to name anything. If the user said "use the defaults" or there's no one to
+  ask, use the defaults without asking.
+- Record each answer as an accepted decision:
+  `backlog decision create "<Area>: <choice>" -s accepted --context … --decision …
+  --alternatives … --consequences …`. Include the matching notes from `default-stack.md`,
+  such as the Postgres/SQLite portability rules.
+- Add one line to the Project workflow section: `Stack: Laravel · Inertia + React + shadcn/ui
+  · Postgres (SQLite locally) · Pest → see backlog/decisions/`.
+- **Don't scaffold here.** Creating the app (`laravel new` with the chosen starter kit) is
+  the first core story, built by an Engineer like any other.
+
+### 3. Set up the repo (only what's missing; never overwrite)
 - **Backlog:** run `backlog init "<project name>" --defaults` if there's no `backlog/`.
   Add the rules doc from the `backlog-stories` skill
   (`references/how-to-work-this-backlog.md`) as `backlog/docs/How-to-work-this-backlog.md`,
   with the spec filename filled in.
 - **Spec:** find the product spec (`PRD.md`, `SPEC.md`, `docs/spec*`). If there's none,
   the Product Manager writes one: run its **Kickoff**.
-- **Stack:** if the repo has no app yet, the Product Manager's kickoff proposes a stack.
-  Record it as accepted decisions (`backlog decision create … -s accepted`), and scaffold
-  the app as the first core story, not in this session.
+- **Stack:** follow the **Stack** step below before writing the spec's core stories.
 - **Project workflow:** if `CLAUDE.md` (and `AGENTS.md`, if present) has no
   `# Project workflow` section, write one with these four headings, filled in for the
   detected stack. [references/project-workflow.laravel.md](references/project-workflow.laravel.md)
@@ -55,12 +76,12 @@ Stop and tell the user what's missing if any of these fail:
 - Commit all of this on `main` (`Set up the software factory`). Worktrees branch from
   commits, so engineers can't see uncommitted files.
 
-### 3. Fill the backlog
+### 4. Fill the backlog
 If there are fewer than 3 `To Do` stories, run one Product Manager tick now. The first
 stories must be the **core**: the smallest app that runs and does the main thing,
 sliced so the first merge already shows a screen.
 
-### 4. Start the loops
+### 5. Start the loops
 Create two recurring `CronCreate` jobs:
 - `*/20 * * * *`: `Run one tick of the product-manager skill in <main checkout>.`
 - `* * * * *`: `Run one tick of the engineering-manager skill in <main checkout> (max <N> in flight).`
@@ -68,10 +89,10 @@ Create two recurring `CronCreate` jobs:
 N defaults to 3 for a new repo and 5 once the core has merged, or whatever the user
 asks for. Then run one Engineering Manager tick immediately.
 
-### 5. Report
+### 6. Report
 Tell the user:
 - what was set up and committed;
-- the spec (and stack decisions, if any);
+- the spec and the stack decisions;
 - the first stories;
 - the Engineer threads launched, with links;
 - that the loops live only as long as this session, and expire after 30 days;
@@ -94,7 +115,7 @@ Keep it to a short table and one or two sentences.
 - If the user says to stop now, interrupt nothing without asking first.
 
 ## Resume
-Run Start step 4, then report.
+Run Start step 5, then report.
 
 ## Rules for the factory floor
 - Only the Product Manager writes the spec and stories. Only the Engineering Manager

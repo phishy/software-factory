@@ -28,17 +28,26 @@ Then, in the repo:
 ## What `/factory` does
 
 1. **Preflight.** Checks for git, T3 Code's thread tools and the `backlog` CLI.
-2. **Setup.** Adds only what's missing, and never overwrites anything:
+2. **Stack.** For a new project it asks four questions:
+   - backend: **Laravel** by default;
+   - frontend: **Inertia + React + shadcn/ui** by default (Laravel's React starter kit);
+   - database: **Postgres in production, SQLite locally** by default;
+   - tests: **Pest** by default.
+
+   It records each answer as a decision. For an existing app it detects the stack
+   instead. To change the defaults, edit
+   [`skills/factory/references/default-stack.md`](skills/factory/references/default-stack.md).
+3. **Setup.** Adds only what's missing, and never overwrites anything:
    - Backlog.md and its rules doc;
    - a spec (the Product Manager asks you for a one-line idea if the repo doesn't say
      what it's for);
-   - stack decisions;
    - a **Project workflow** section in `CLAUDE.md`.
 
    It commits all of this on `main`.
-3. **Core stories.** The Product Manager writes the core stories: the smallest app that
-   does the main thing, sliced so the very first merge shows a screen.
-4. **Loops.** Starts both loops and launches the first Engineers.
+4. **Core stories.** The Product Manager writes the core stories: the smallest app that
+   does the main thing. The first one scaffolds the app with the chosen
+   starter kit, so the very first merge already shows a login and a layout.
+5. **Loops.** Starts both loops and launches the first Engineers.
 
 Other commands:
 - **`/factory status`:** what's in flight, merged, blocked and next.

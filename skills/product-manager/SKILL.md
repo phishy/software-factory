@@ -25,9 +25,12 @@ Files you own:
    - 5–10 feature sections, ranked.
 
    Keep each section short: behaviour, edge cases, limits. Use no class or column names.
-3. If there's no app yet, propose a stack that suits the idea and the team's existing
-   repos. Record each choice as an accepted decision with its context, alternatives and
-   consequences. Prefer boring, well-documented tools.
+3. Use the stack decisions in `backlog/decisions/`. The factory asks the user, with
+   Laravel, Inertia + React + shadcn/ui, Postgres (SQLite locally) and Pest as the
+   defaults. If you're running without the factory and none exist, use the `factory`
+   skill's `references/default-stack.md` and record the choices as accepted decisions.
+   The first core story scaffolds the app with that stack (for Laravel: `laravel new`
+   with the chosen starter kit), so its first merge already shows a login and a layout.
 4. Write the core stories, then the first feature stories (see **Writing stories**).
 5. Commit: `Product: kickoff spec and first stories`.
 
