@@ -66,6 +66,20 @@ These are built into the skills:
 4. Set up Backlog.md and write the stories with `backlog-stories`.
 5. Say "start building", and `story-loop` takes over.
 
+## MCP servers
+
+The plugin adds one MCP server: `mintlify-docs` (`https://mintlify.com/docs/mcp`). It
+searches Mintlify's public docs and needs no sign-in.
+
+For a project whose docs are on Mintlify, `phishy-docs` points the agent to Mintlify's
+own tooling:
+- the official `mintlify` skill;
+- `mint agent setup --agent claude-code`, which adds the authenticated `mintlify` MCP
+  for editing pages and navigation;
+- `mint instructions`, for current step-by-step guidance.
+
+These are linked, not copied, so they stay current.
+
 ## Requirements
 
 - T3 Code for thread and worktree orchestration (`t3_thread_launch`,

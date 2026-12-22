@@ -1,6 +1,6 @@
 {
   "name": "software-factory",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Skills and instructions for building software as a backlog of user stories, worked in parallel by agent threads in git worktrees",
   "author": { "name": "phishy" }
 }

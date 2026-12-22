@@ -18,6 +18,29 @@ Before starting, find the following in the project's instructions (AGENTS.md, CL
 
 If there's no screenshot setup, add one as described below.
 
+### If the docs tool is Mintlify (a `docs.json` exists)
+
+Mintlify publishes its own agent tooling. Use it for the words, components, navigation
+and publishing, and use this skill for the pictures.
+
+- **The official `mintlify` skill** carries Mintlify's writing standards (including
+  the no-invention rule), component reference, `docs.json` and navigation, and
+  publishing. If it isn't installed, offer:
+  `npx skills@latest add https://github.com/mintlify/docs/tree/main/agent-context/context/skills/mintlify --skill mintlify`
+  Read its `reference/writing.md` before writing a page.
+- **The project connection:** offer to run `mint agent setup --agent claude-code` in the
+  docs project. It installs the Mintlify skills and adds the `mintlify` MCP server
+  (`https://mcp.mintlify.com`) to `.mcp.json`. That server edits pages, navigation and
+  branches. The user finishes the OAuth sign-in themselves.
+- **Current guidance:** `mint instructions` lists topics and `mint instructions <topic>`
+  fetches one. If `mint` isn't installed, use `npx mint@latest`. Check your work with
+  `mint validate` and `mint broken-links`.
+- **Searching Mintlify's own docs:** the `mintlify-docs` MCP server from this plugin
+  (`https://mintlify.com/docs/mcp`).
+- **Widgets or pictures:** the Mintlify skill prefers live React widgets for explaining
+  values, processes or comparisons. Follow it for those. A page about a *screen of this
+  app* still gets real light and dark screenshots, as below.
+
 ## The words
 
 Write for the person using the app:
