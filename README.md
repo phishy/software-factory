@@ -68,7 +68,7 @@ These are built into the skills:
 
 ## Requirements
 
-- [T3 Code](https://t3.codes) for thread and worktree orchestration (`t3_thread_launch`,
+- T3 Code for thread and worktree orchestration (`t3_thread_launch`,
   `t3_thread_organize`).
 - The `backlog` CLI: `npm i -g backlog.md`.
 - A `code-review` skill (built into Claude Code).
