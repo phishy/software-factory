@@ -10,6 +10,10 @@ detects the stack instead of asking.
 | Frontend | **Inertia + React + TypeScript + shadcn/ui** (Laravel's React starter kit) | Inertia + Vue + shadcn-vue (Vue starter kit), Livewire + Flux (Livewire starter kit), API only |
 | Database | **Postgres in production, SQLite locally and in tests** | Postgres everywhere (Docker), SQLite everywhere, MySQL |
 | Tests | **Pest** | PHPUnit |
+| Docs | **Mintlify in `docs/`**, with light and dark screenshots taken by browser tests (`phishy-docs`) | Docusaurus, VitePress, none |
+
+Docs aren't one of the stack questions (a structured question holds at most four). The
+factory records the default as a decision and says how to change it in its report.
 
 ## Notes the factory writes into the decisions
 
@@ -19,6 +23,10 @@ detects the stack instead of asking.
   so the first merge already shows a screen. The same story replaces the kit's
   Laravel welcome page with the product's own home page (name, one-line pitch, Log in
   and Register; signed-in users are redirected to the main screen).
+- **Docs.** The second core story sets up the docs site (`docs/` with `docs.json`, a
+  screenshot helper and one page per screen built so far). After that, every story that
+  changes something users can see updates its docs page and screenshots in the same
+  branch, following `phishy-docs`. Preview locally with `npx mint@latest dev` in `docs/`.
 - **Postgres in production with SQLite locally.**
   - Local setup stays zero-config: no Docker or database server needed.
   - Write portable queries through Eloquent and the query builder. Avoid

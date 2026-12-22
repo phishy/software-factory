@@ -58,6 +58,7 @@ Read `README.md` for how people use it.
   - "Set up a fresh worktree"
   - "Backlog"
   - "After merging (or pulling) into any branch"
+  - "Docs"
 
   If you rename a heading, update every skill that refers to it.
 - **Roles don't overlap.** Only the Product Manager writes stories, only the Engineering

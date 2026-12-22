@@ -36,7 +36,7 @@ and publishing, and use this skill for the pictures.
   fetches one. If `mint` isn't installed, use `npx mint@latest`. Check your work with
   `mint validate` and `mint broken-links`.
 - **Searching Mintlify's own docs:** the `mintlify-docs` MCP server from this plugin
-  (`https://mintlify.com/docs/mcp`).
+  (`https://www.mintlify.com/docs/mcp`).
 - **Widgets or pictures:** the Mintlify skill prefers live React widgets for explaining
   values, processes or comparisons. Follow it for those. A page about a *screen of this
   app* still gets real light and dark screenshots, as below.

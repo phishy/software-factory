@@ -73,8 +73,11 @@ Skip this step if the repo already has a spec. Otherwise:
   `backlog decision create "<Area>: <choice>" -s accepted --context … --decision …
   --alternatives … --consequences …`. Include the matching notes from `default-stack.md`,
   such as the Postgres/SQLite portability rules.
+- Also record the docs default from `default-stack.md` (`Docs: Mintlify in docs/`) as an
+  accepted decision, without asking. *Why:* the docs skill was never used because no
+  project had a docs site or a rule to update it.
 - Add one line to the Project workflow section: `Stack: Laravel · Inertia + React + shadcn/ui
-  · Postgres (SQLite locally) · Pest → see backlog/decisions/`.
+  · Postgres (SQLite locally) · Pest · Mintlify docs → see backlog/decisions/`.
 - **Don't scaffold here.** Creating the app (`laravel new` with the chosen starter kit) is
   the first core story, built by an Engineer like any other.
 
@@ -87,7 +90,7 @@ Skip this step if the repo already has a spec. Otherwise:
   the Product Manager writes one: run its **Kickoff** with the answers from step 2 and
   the stack from step 3.
 - **Project workflow:** if `CLAUDE.md` (and `AGENTS.md`, if present) has no
-  `# Project workflow` section, write one with these four headings, filled in for the
+  `# Project workflow` section, write one with these five headings, filled in for the
   detected stack. [references/project-workflow.laravel.md](references/project-workflow.laravel.md)
   is a worked Laravel example. If the stack needs installs or migrations after merges,
   also add a post-merge hook like [references/post-merge.laravel](references/post-merge.laravel)
@@ -99,6 +102,9 @@ Skip this step if the repo already has a spec. Otherwise:
   - **Backlog:** point to the rules doc and `backlog task list --plain`.
   - **After merging (or pulling) into any branch:** one sync command (install, migrate,
     build), plus rules on lock files and migrations.
+  - **Docs:** where the docs live, how to preview them and retake screenshots, and the
+    rule that every story users can see updates its docs page in the same branch. Until
+    the docs story merges, say which story sets them up.
 - Commit all of this on `main` (`Set up the software factory`). Worktrees branch from
   commits, so engineers can't see uncommitted files.
 
@@ -128,7 +134,7 @@ title.
 ### 7. Report
 Tell the user:
 - what was set up and committed;
-- the spec and the stack decisions;
+- the spec and the stack decisions, including the docs default and how to change it;
 - the first stories;
 - the Engineer threads launched, with links;
 - that the Product Manager and Engineering Manager are loops in **this** thread (now

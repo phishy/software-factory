@@ -52,13 +52,16 @@ are already set up and in Engineer worktrees.
    - database: **Postgres in production, SQLite locally** by default;
    - tests: **Pest** by default.
 
+   Docs default to **Mintlify in `docs/`** without a question; the report says how to
+   change that.
+
    It records each answer as a decision. For an existing app it detects the stack
    instead. To change the defaults, edit
    [`skills/factory/references/default-stack.md`](skills/factory/references/default-stack.md).
 4. **Setup.** Adds only what's missing, and never overwrites anything:
    - Backlog.md and its rules doc;
    - a spec, which the Product Manager writes from your answers;
-   - a **Project workflow** section in `CLAUDE.md`.
+   - a **Project workflow** section in `CLAUDE.md`, including how docs are kept current.
 
    It commits all of this on `main`.
 5. **Core stories.** The Product Manager writes the core stories: the smallest app that
@@ -104,7 +107,7 @@ veto an invented idea, delete its spec section or tasks.
 
 ## MCP servers
 
-The plugin adds `mintlify-docs` (`https://mintlify.com/docs/mcp`). It searches
+The plugin adds `mintlify-docs` (`https://www.mintlify.com/docs/mcp`). It searches
 Mintlify's public docs and needs no sign-in.
 
 ## Templates

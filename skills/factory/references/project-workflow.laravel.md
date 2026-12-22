@@ -48,3 +48,15 @@ composer sync   # composer install, npm install, php artisan migrate, npm run bu
   merge), reset it: `php artisan migrate:fresh --seed` (this wipes local data).
 - Tests use their own database; passing tests do not mean the local dev database
   is migrated. Run `composer sync` before handing back.
+
+## Docs
+
+User docs live in `docs/` (Mintlify, `docs/docs.json`). Preview them with
+`cd docs && npx mint@latest dev`; check them with `npx mint@latest validate` and
+`npx mint@latest broken-links`.
+
+- Every story that changes something users can see updates its docs page in the same
+  branch, with light and dark screenshots retaken from the real app (the `phishy-docs`
+  skill). A new screen gets a new page and a navigation entry.
+- Screenshots come from browser tests loaded with a scenario, never mock-ups:
+  `php artisan test --group=docs-screenshots` (the docs setup story adds this group).

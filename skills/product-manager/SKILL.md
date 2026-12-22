@@ -39,6 +39,10 @@ Files you own:
    home page (its name, a one-line pitch, Log in and Register; signed-in users go to the
    main screen), not the framework's welcome page. *Why:* starter kits ship a branded
    welcome page, and users opening the app saw it instead of their product.
+   The second core story sets up the user docs from the docs decision (for Mintlify:
+   `docs/` with `docs.json`, a screenshot helper, and a page with light and dark
+   screenshots for each screen built so far), depending on the first. Later stories
+   don't need a docs AC: Engineers update docs for every visible change.
 4. Write the core stories, then the first feature stories (see **Writing stories**).
 5. Commit: `Product: kickoff spec and first stories`.
 

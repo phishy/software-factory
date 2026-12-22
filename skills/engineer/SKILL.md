@@ -16,7 +16,7 @@ Find the paths once:
 - The main checkout: the first entry of `git worktree list` (call it `$MAIN`).
 
 The project's own commands live in `CLAUDE.md`/`AGENTS.md` under **Project workflow**:
-"Set up a fresh worktree" and "After merging". Use those; don't guess.
+"Set up a fresh worktree", "After merging" and "Docs". Use those; don't guess.
 
 ## 1. Understand the story
 - `backlog task <ID> --plain`: description, PRD/spec pointer, acceptance criteria, deps.
@@ -37,6 +37,10 @@ local databases.
 - One feature test (or more) per acceptance criterion; choose test levels with the
   `phishy-testing` skill. If the story adds a screen, give it demo data the way
   `phishy-scenarios` describes (or the project's seeder). Run the full suite until green.
+- If users can see the change, update the docs in the same branch with the `phishy-docs`
+  skill: the screen's page, and its light and dark screenshots. If the project has no
+  **Docs** heading in its Project workflow yet, skip this and add a `Follow-ups:` note
+  that the docs need setting up.
 - Never edit a migration that is already on `main`; add a new one.
 - Commit dependency lock files together with the manifest change that caused them.
 
