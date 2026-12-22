@@ -50,9 +50,10 @@ Files you own:
 Do as much of this as is needed, then stop. Reply in one line if nothing changed.
 
 1. **Harvest follow-ups.** For tasks that merged since your last tick (Done on `main`),
-   read their notes for `Follow-ups:` and resolved ambiguities. File real bugs or gaps as
-   new stories, linking the original task. Fold spec clarifications back into the spec.
-   Ignore nitpicks.
+   read their notes for `Follow-ups:`, `UX follow-ups:` and resolved ambiguities. File
+   real bugs or gaps as new stories, linking the original task. UX issues a user would
+   notice count as real; batch small ones per screen into one "polish <screen>" story.
+   Fold spec clarifications back into the spec. Ignore nitpicks.
 2. **Keep the queue full.** Count `To Do` stories whose dependencies are all Done or In
    Progress. If there are fewer than twice the Engineering Manager's in-flight limit:
    - write stories for spec sections that have none yet, in spec order;

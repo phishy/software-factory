@@ -44,12 +44,31 @@ local databases.
 - Never edit a migration that is already on `main`; add a new one.
 - Commit dependency lock files together with the manifest change that caused them.
 
-## 4. Mark the task Done (on this branch)
+## 4. UX pass (stories that change the UI)
+If the story adds or changes anything a user sees, check it once against the Web
+Interface Guidelines before you mark it Done:
+- Use the `web-design-guidelines` skill on the views and components you changed. If it
+  isn't installed, fetch
+  `https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md`
+  and apply those rules yourself.
+- **Fix what a user would feel:**
+  - accessibility (labels, alt text, focus states, keyboard use, contrast);
+  - forms (input types, autocomplete, errors next to the field);
+  - loading, empty and error states;
+  - layout shift;
+  - touch targets on phones;
+  - destructive actions without confirm or undo.
+- Note the rest with `--append-notes "UX follow-ups: …"`. Like the code review, this
+  is one pass, not a loop.
+- If your fixes change how a screen looks, retake its docs screenshots.
+- Skip this step for stories with no UI, such as an API or a background job.
+
+## 5. Mark the task Done (on this branch)
 `backlog task edit <ID> --check-ac 1 --check-ac 2 … -s Done` (every AC), plus
 `--append-notes "…"` for any spec ambiguity you resolved and how. Commit with the code.
 Don't edit other tasks.
 
-## 5. Review once, then ship
+## 6. Review once, then ship
 Review **once** on this branch vs `main`: the `code-review` skill in Claude Code, or
 `codex review --base main` in Codex (if neither exists, review `git diff main...` yourself
 for correctness bugs only). Fix real bugs it finds
@@ -60,7 +79,7 @@ didn't fix with `backlog task edit <ID> --append-notes "Follow-ups: …"` (the P
 Manager turns real ones into stories) and go to merge.
 Re-review only if your fixes were large (a redesign, not a patch).
 
-## 6. Merge
+## 7. Merge
 1. `git merge main` into your branch. In `backlog/tasks/`, keep main's files plus your
    task as Done. Run the project's "After merging" sync command and the test suite.
 2. Merge into main from the main checkout: `git -C "$MAIN" merge --no-ff task/<slug>`.
@@ -71,7 +90,7 @@ Re-review only if your fixes were large (a redesign, not a patch).
 3. Run the "After merging" sync command in `$MAIN` so the user's dev app and database
    are current.
 
-## 7. Clean up
+## 8. Clean up
 `git -C "$MAIN" worktree remove --force <this worktree>`, `git -C "$MAIN" branch -d
 task/<slug>`, then archive this thread with `mcp__t3-code__t3_thread_organize`
 `{action: "archive"}` (no threadId).

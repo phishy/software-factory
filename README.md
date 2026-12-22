@@ -85,6 +85,12 @@ veto an invented idea, delete its spec section or tasks.
 - **Progress means something you can click.** Prefer stories that end in a screen, and
   keep the dev app synced and seeded after every merge.
 - **One thread and one worktree per Engineer.** Never use subagents for story work.
+- **Something pays attention to UX.** Every story that changes the UI gets one pass
+  against Vercel's
+  [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines),
+  covering accessibility, forms, loading, empty and error states, layout shift and touch
+  targets. The Engineer fixes what users would feel and notes the rest, and the Product
+  Manager turns those notes into polish stories.
 - **Review once, then ship.** Every extra review pass finds more edge cases. Fix the
   real bugs, note the rest as follow-ups, and merge.
 - **Roles don't overlap.** Only the Product Manager writes stories, only the Engineering
@@ -98,6 +104,7 @@ veto an invented idea, delete its spec section or tasks.
 | Skill | What it does |
 |---|---|
 | `backlog-stories` | The story format both managers and the Engineer follow. It also sets up Backlog.md and imports a markdown checklist such as `TASKS.md`. |
+| `web-design-guidelines` (Vercel, installed into each project by `/factory`) | The UX checklist the Engineer runs on UI changes. Without it, the Engineer fetches the guidelines directly. |
 | `phishy-testing` | Unit and feature tests for every change; browser tests only for a short list of critical flows. |
 | `phishy-test-health` | Keeps the test suite fast and worth running. |
 | `phishy-scenarios` | Named, realistic app states shared by dev logins, browser tests, docs screenshots and videos. |
