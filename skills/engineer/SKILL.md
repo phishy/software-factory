@@ -63,6 +63,15 @@ Interface Guidelines before you mark it Done:
   - Do errors say how to fix them?
 
   Fix anything rated major (3) or worse.
+- **Check the words with the `ux-copy` skill** (bundled). Every button, error, empty
+  state, confirmation and toast you added should follow its patterns:
+  - buttons start with a verb and name the outcome ("Save changes", not "OK");
+  - errors say what happened, why, and how to fix it;
+  - empty states say what this is, why it's empty, and how to start;
+  - confirmations name the action ("Delete 3 entries?" with "Delete entries" / "Keep
+    entries"), not "Are you sure?" with "OK" / "Cancel".
+
+  Use the spec's *Voice* line for tone, and the same term for the same thing everywhere.
 - Note the rest with `--append-notes "UX follow-ups: …"`. Like the code review, this
   is one pass, not a loop.
 - If your fixes change how a screen looks, retake its docs screenshots.

@@ -1,6 +1,6 @@
 {
   "name": "software-factory",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "A product team of agents: a Product Manager writes stories, an Engineering Manager launches one Engineer thread per story",
   "author": { "name": "phishy" }
 }

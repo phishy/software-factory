@@ -91,7 +91,8 @@ veto an invented idea, delete its spec section or tasks.
   covering accessibility, forms, loading, empty and error states, layout shift and touch
   targets. It also gets a usability check with
   [`ux-heuristics`](https://www.skills.sh/wondelai/skills/ux-heuristics): is it
-  self-evident, are labels clear, is there feedback and undo? The Engineer fixes what
+  self-evident, are labels clear, is there feedback and undo? New copy is checked with
+  `ux-copy` (verb-first buttons, errors that say how to fix them, useful empty states). The Engineer fixes what
   users would feel and notes the rest. The Product Manager turns those notes into polish
   stories. It also runs a scored usability audit of the whole app once the core merges,
   and again every 10 stories.
@@ -110,6 +111,7 @@ veto an invented idea, delete its spec section or tasks.
 | `backlog-stories` | The story format both managers and the Engineer follow. It also sets up Backlog.md and imports a markdown checklist such as `TASKS.md`. |
 | `web-design-guidelines` (by Vercel, bundled) | The code-level UX checklist the Engineer runs on UI changes. It fetches the latest Web Interface Guidelines each time. |
 | `ux-heuristics` (by Wondel.ai, bundled) | Usability: Krug's laws, Nielsen's 10 heuristics, severity ratings, dark patterns. Used in the Engineer's UX pass and the Product Manager's audits. |
+| `ux-copy` (by Anthropic, bundled, Apache-2.0) | Words in the UI: buttons, errors, empty states, confirmations, onboarding. The Engineer checks new copy against it, using the spec's *Voice* line. |
 | `phishy-testing` | Unit and feature tests for every change; browser tests only for a short list of critical flows. |
 | `phishy-test-health` | Keeps the test suite fast and worth running. |
 | `phishy-scenarios` | Named, realistic app states shared by dev logins, browser tests, docs screenshots and videos. |
@@ -154,6 +156,6 @@ them to build apps in their own repo, not here. Test local changes with
 
 ## License
 
-MIT; see [LICENSE](LICENSE). The bundled `ux-heuristics` and `web-design-guidelines` skills
-come from other projects under their own MIT licenses: see
+MIT; see [LICENSE](LICENSE). The bundled `ux-heuristics`, `web-design-guidelines` (MIT) and `ux-copy`
+(Apache-2.0) skills come from other projects under their own licenses: see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

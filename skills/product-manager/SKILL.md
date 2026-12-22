@@ -24,6 +24,8 @@ Files you own:
    anything you had to assume under *Assumptions* in the spec.
 2. Write the spec:
    - vision, audience, and what's out of scope (from the user's "must not" answer);
+   - a one-line *Voice* for the product's UI copy (e.g. "plain, friendly, never cute"),
+     and a short glossary of the product's nouns, so every screen uses the same words;
    - the **core** section: what the user said the first version must do, as the
      smallest product that does it end to end;
    - 5–10 feature sections, ranked.

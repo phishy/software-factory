@@ -40,14 +40,14 @@ Read `README.md` for how people use it.
 | `skills/product-manager/`, `skills/engineering-manager/`, `skills/engineer/` | The three roles. |
 | `skills/backlog-stories/` | The story format both roles follow, the backlog rules doc and the markdown import script. |
 | `skills/phishy-*` | Quality skills: testing, test health, scenarios, docs, videos, spaghetti check. |
-| `skills/ux-heuristics`, `skills/web-design-guidelines` | Bundled third-party UX skills (MIT). Don't edit them; see `THIRD_PARTY_NOTICES.md`. |
+| `skills/ux-heuristics`, `skills/web-design-guidelines`, `skills/ux-copy` | Bundled third-party UX skills (MIT, MIT, Apache-2.0; `ux-copy` carries its own `LICENSE`). Don't edit them; see `THIRD_PARTY_NOTICES.md`. |
 | `LICENSE`, `THIRD_PARTY_NOTICES.md` | The kit is MIT; the notices file covers the bundled skills. |
 | `hooks/` | The SessionStart hook that offers `/factory` in repos that aren't set up yet. |
 | `.mcp.json` | MCP servers the plugin adds (Mintlify's public docs search). |
 
 ## Working on the kit
 
-- **Bundled third-party skills** (`skills/ux-heuristics`, `skills/web-design-guidelines`)
+- **Bundled third-party skills** (`skills/ux-heuristics`, `skills/web-design-guidelines`, `skills/ux-copy`)
   are copied unmodified, and their sources and licenses are in `THIRD_PARTY_NOTICES.md`.
   Don't edit them. To update one, copy its folder again from the source. Only bundle
   skills whose license allows it (MIT, Apache-2.0 and similar), and add each one to
