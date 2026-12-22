@@ -25,6 +25,10 @@ Then, in the repo:
 /factory
 ```
 
+You don't have to remember the command. When you open a repo that isn't set up yet, the
+plugin's session-start hook has the agent offer `/factory`. It stays quiet in repos that
+are already set up and in Engineer worktrees.
+
 ## What `/factory` does
 
 1. **Preflight.** Checks for git, T3 Code's thread tools and the `backlog` CLI.
@@ -103,6 +107,13 @@ Both live in the `factory` skill so they work when the plugin is installed.
 - [`skills/factory/references/post-merge.laravel`](skills/factory/references/post-merge.laravel) is an
   optional hook that syncs dependencies and the database after each merge. Install it as
   `.githooks/post-merge` and run `git config core.hooksPath .githooks`.
+
+## Working on the kit
+
+`AGENTS.md` (which `CLAUDE.md` imports) tells agents how to change this repo safely: it's
+public, skills stay project-agnostic, and every change bumps the version. It also tells
+them to build apps in their own repo, not here. Test local changes with
+`claude --plugin-dir <this repo>`.
 
 ## Requirements
 
