@@ -15,19 +15,28 @@ Engineering Manager don't get threads of their own. `/factory` renames it
 
 ## Install
 
+It works with **Claude Code** or **Codex**, running inside T3 Code.
+
+Claude Code:
+
 ```
 /plugin marketplace add phishy/software-factory
 /plugin install software-factory@software-factory
 ```
 
-Then, in the repo:
+Codex:
 
 ```
-/factory
+codex plugin marketplace add phishy/software-factory
+codex plugin add software-factory@software-factory
 ```
+
+Then, in the repo, run `/factory` (Claude Code) or `$factory` (Codex), or just say
+"start the factory".
 
 You don't have to remember the command. When you open a repo that isn't set up yet, the
-plugin's session-start hook has the agent offer `/factory`. It stays quiet in repos that
+plugin's session-start hook has the agent offer `/factory` (Claude Code; the Codex CLI
+skips plugin hooks). It stays quiet in repos that
 are already set up and in Engineer worktrees.
 
 ## What `/factory` does
@@ -121,6 +130,9 @@ them to build apps in their own repo, not here. Test local changes with
 
 - **T3 Code**, for threads and worktrees (`t3_thread_launch`, `t3_thread_organize`).
 - **The `backlog` CLI:** `npm i -g backlog.md`.
-- **A `code-review` skill**, which is built into Claude Code.
-- **The loops are session cron jobs.** Keep the factory session open, and note that they
-  expire after 30 days.
+- **Claude Code or Codex.** Differences (loops, review, questions) are in
+  [`skills/factory/references/agents.md`](skills/factory/references/agents.md).
+- **Code review:** Claude Code's built-in `code-review` skill, or `codex review`.
+- **The loops:** in Claude Code they're session cron jobs, so keep the factory session
+  open (they expire after 30 days). In Codex they're T3 scheduled tasks, which keep
+  running until you pause the factory.

@@ -46,7 +46,9 @@ local databases.
 Don't edit other tasks.
 
 ## 5. Review once, then ship
-Invoke the `code-review` skill **once** on this branch vs `main`. Fix real bugs it finds
+Review **once** on this branch vs `main`: the `code-review` skill in Claude Code, or
+`codex review --base main` in Codex (if neither exists, review `git diff main...` yourself
+for correctness bugs only). Fix real bugs it finds
 (wrong behaviour, data loss, security, broken ACs), rerun the tests, commit. Don't
 review again: every reviewer pass finds more edge cases, and looping on them kept
 features off `main` for hours while the user had nothing to click. Record anything you

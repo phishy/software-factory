@@ -15,13 +15,15 @@ so it shows up in the sidebar and can be watched, steered or archived on its own
    workflow docs). Worktrees branch from commits and won't see uncommitted files. Commit
    only backlog/spec/workflow files; ask before committing anything else.
 2. Run one tick now (below).
-3. Schedule the loop: `CronCreate` with cron `* * * * *`, recurring, prompt
+3. Schedule the loop, prompt
    `Run one tick of the engineering-manager skill in <main checkout path> (max <N> in flight).`
-   Default N = 5. Tell the user it lives only as long as this session. (The `factory`
+   every minute: `CronCreate` with cron `* * * * *` in Claude Code (it lives only as long
+   as this session); otherwise (Codex) T3's `mcp__t3-code__schedule_task` with
+   `{type: "interval", everyMs: 60000}` and `bindToCurrentThread: true`. Default N = 5. (The `factory`
    skill does this for both loops; use it unless the user wants only the build loop.)
 
 ## Pause
-`CronDelete` the job. Running threads finish on their own (review, merge, clean up,
+Delete the job (`CronDelete`, or `mcp__t3-code__delete_scheduled_task`). Running threads finish on their own (review, merge, clean up,
 archive). Say which ones are still running.
 
 ## One tick

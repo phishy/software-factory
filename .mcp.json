@@ -2,7 +2,7 @@
   "mcpServers": {
     "mintlify-docs": {
       "type": "http",
-      "url": "https://mintlify.com/docs/mcp"
+      "url": "https://www.mintlify.com/docs/mcp"
     }
   }
 }

@@ -15,6 +15,11 @@ The factory is three roles working in one repo:
 
 This session is the factory floor. It runs both loops, and you never build stories here.
 
+**Claude Code or Codex.** The factory runs in either, inside T3 Code. Where the steps name
+a Claude Code tool, use the Codex equivalent from the table in
+[references/agents.md](references/agents.md): loops, the stack question, and code review
+differ; T3's thread tools are the same in both.
+
 Parse the request: **start** (the default), **status**, **pause**, or **resume**.
 
 ## Start
@@ -53,7 +58,8 @@ Skip this step if the repo already has a spec. Otherwise:
 - **Existing app** (there's a `composer.json`, `package.json`, etc.): detect the stack
   from the repo and ask nothing. Record what you find as accepted decisions if
   `backlog/decisions/` doesn't cover it yet.
-- **New project** (no app code yet): ask the user, in **one** `AskUserQuestion` call, using
+- **New project** (no app code yet): ask the user, in **one** structured question
+  (`AskUserQuestion` in Claude Code; in Codex, one chat message listing the options), using
   the defaults in [references/default-stack.md](references/default-stack.md):
   - backend;
   - frontend;
@@ -102,9 +108,13 @@ stories must be the **core**: the smallest app that runs and does the main thing
 sliced so the first merge already shows a screen.
 
 ### 6. Start the loops
-Create two recurring `CronCreate` jobs:
-- `*/20 * * * *`: `Run one tick of the product-manager skill in <main checkout>.`
-- `* * * * *`: `Run one tick of the engineering-manager skill in <main checkout> (max <N> in flight).`
+Create two recurring jobs (see [references/agents.md](references/agents.md)):
+- every 20 minutes: `Run one tick of the product-manager skill in <main checkout>.`
+- every minute: `Run one tick of the engineering-manager skill in <main checkout> (max <N> in flight).`
+
+In Claude Code, use `CronCreate` (`*/20 * * * *` and `* * * * *`). Elsewhere (Codex),
+use T3's `mcp__t3-code__schedule_task` with `{type: "interval", everyMs: 1200000}` and
+`{type: "interval", everyMs: 60000}`, `bindToCurrentThread: true`, so ticks post here.
 
 N defaults to 3 for a new repo and 5 once the core has merged, or whatever the user
 asks for. Then run one Engineering Manager tick immediately.
@@ -124,7 +134,8 @@ Tell the user:
 - that the Product Manager and Engineering Manager are loops in **this** thread (now
   named "Factory floor"), not threads of their own; only Engineers get a thread, one per
   story, so closing this thread stops the loops;
-- that the loops live only as long as this session, and expire after 30 days;
+- how long the loops live: `CronCreate` jobs end with this session and expire after 30
+  days; T3 scheduled tasks keep running until paused or deleted;
 - how to steer: "pause the factory", "factory status", and editing the spec or backlog
   directly at any time.
 
@@ -133,12 +144,12 @@ Tell the user:
 - Merged since the last status: `git log --merges`.
 - Blocked tasks (notes containing `BLOCKED`).
 - `To Do` count, and the next few eligible stories.
-- Whether the loops are running (`CronList`).
+- Whether the loops are running (`CronList`, or `mcp__t3-code__list_scheduled_tasks`).
 
 Keep it to a short table and one or two sentences.
 
 ## Pause
-- `CronDelete` both jobs.
+- Delete both jobs (`CronDelete`, or `mcp__t3-code__delete_scheduled_task`).
 - Running Engineer threads finish on their own: they review, merge, clean up and archive.
 - List them, and say that "resume" restarts the loops.
 - If the user says to stop now, interrupt nothing without asking first.

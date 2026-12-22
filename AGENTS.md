@@ -1,6 +1,6 @@
 # software-factory: instructions for agents
 
-This repo is a **Claude Code plugin**, not an app. It's a product team of agents:
+This repo is a **plugin for Claude Code and Codex** (both read `.claude-plugin/`), not an app. It's a product team of agents:
 
 - **Product Manager** (`product-manager`) writes stories;
 - **Engineering Manager** (`engineering-manager`) launches one Engineer thread per story;
@@ -48,6 +48,10 @@ Read `README.md` for how people use it.
 - **This repo is public.** Never commit project names, local paths (`/Users/…`,
   `~/www/…`), company names, credentials or private URLs. Examples in skills use
   placeholders or a generic Laravel app.
+- **Keep skills agent-agnostic.** Name Claude Code tools only with their Codex
+  equivalent, and keep the mapping in `skills/factory/references/agents.md`. Check an
+  install with `codex plugin marketplace add <path to this repo>` as well as
+  `claude --plugin-dir .`.
 - **Keep skills project-agnostic.** A skill must not hard-code one app's commands. It
   reads them from the target repo's `CLAUDE.md` **Project workflow** headings:
   - "Parallel story work"
