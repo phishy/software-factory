@@ -114,6 +114,10 @@ When the spec has run out, add **one** new feature per tick:
 - **It's small enough to ship in one to three stories.**
 - **It's recorded properly.** Write it into the spec as a new `§` section with a one-line
   *why*, label its stories `idea`, then write them.
+- **With `Landing: pull requests`, a person decides.** Mark the spec section
+  *Proposed*, and create its stories as drafts (`backlog task create --draft …`), so the
+  Engineering Manager doesn't start them. Someone promotes the ones they want
+  (`backlog draft promote <id>`). Write at most three proposed ideas at a time.
 - **Avoid:** settings nobody asked for, admin screens before there are users, integrations
   that need accounts or keys the user hasn't given, and rewrites of shipped features.
 

@@ -90,6 +90,19 @@ Skip this step if the repo already has a spec. Otherwise:
   project had a docs site or a rule to update it.
 - Add one line to the Project workflow section: `Stack: Laravel · Inertia + React + shadcn/ui
   · Postgres (SQLite locally) · Pest · Mintlify docs → see backlog/decisions/`.
+- **How finished stories land.** Ask this for every project, new or existing (in the
+  same structured question as the stack for a new project, on its own otherwise):
+  - **Pull requests:** each Engineer opens a PR for a person to review and merge, and
+    the Product Manager's invented ideas wait as drafts until someone promotes them.
+    Recommend it when the repo has a remote and more than one person commits
+    (`git shortlog -sn HEAD | wc -l`). It needs `origin` and a signed-in `gh`
+    (`gh auth status`); if either is missing, say so and offer the other mode.
+  - **Merge automatically:** Engineers merge into `main` themselves and ideas go straight
+    onto the board. Recommend it for a solo repo.
+
+  Record the answer as an accepted decision (`Landing: pull requests` or `Landing:
+  merge`) and put the same line under **Parallel story work** in the Project workflow
+  section. Every role reads that line; no line means merge.
 - **Don't scaffold here.** Creating the app (`laravel new` with the chosen starter kit) is
   the first core story, built by an Engineer like any other.
 
@@ -108,7 +121,7 @@ Skip this step if the repo already has a spec. Otherwise:
   also add a post-merge hook like [references/post-merge.laravel](references/post-merge.laravel)
   as `.githooks/post-merge` and run `git config core.hooksPath .githooks`.
   - **Parallel story work:** one T3 thread and worktree per story, never subagents;
-    every merge leaves something clickable at <dev URL>.
+    every merge leaves something clickable at <dev URL>; the `Landing:` line from step 3.
   - **Set up a fresh worktree:** install dependencies, create the env file and local DB,
     migrate.
   - **Backlog:** point to the rules doc and `backlog task list --plain`.
@@ -164,6 +177,9 @@ Tell the user:
 
 ## Status
 - In flight: the `task/*` branches, and the tasks that are In Progress.
+- With `Landing: pull requests`: the open story PRs waiting for review (`gh pr list`,
+  heads starting `task/`), and the drafts waiting for triage (`backlog draft list
+  --plain`; promote one with `backlog draft promote <id>`).
 - Merged since the last status: `git log --merges`.
 - Blocked tasks (notes containing `BLOCKED`).
 - `To Do` count, and the next few eligible stories.

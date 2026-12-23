@@ -105,7 +105,11 @@ didn't fix with `backlog task edit <ID> --append-notes "Follow-ups: …"` (the P
 Manager turns real ones into stories) and go to merge.
 Re-review only if your fixes were large (a redesign, not a patch).
 
-## 7. Merge
+## 7. Land it
+Read the `Landing:` line in the Project workflow section. `merge` (or no line): follow
+**Merge** below. `pull requests`: follow **Pull request**.
+
+### Merge
 1. `git merge main` into your branch. In `backlog/tasks/`, keep main's files plus your
    task as Done. Run the project's "After merging" sync command and the test suite.
 2. Merge into main from the main checkout: `git -C "$MAIN" merge --no-ff task/<slug>`.
@@ -116,10 +120,37 @@ Re-review only if your fixes were large (a redesign, not a patch).
 3. Run the "After merging" sync command in `$MAIN` so the user's dev app and database
    are current.
 
+### Pull request
+1. `git fetch origin && git merge origin/main` into your branch. In `backlog/tasks/`,
+   keep main's files plus your task as Done. Run the "After merging" sync command and
+   the test suite.
+2. `git push -u origin task/<slug>`, then open the PR ready for review, never as a
+   draft: `gh pr create --base main --head task/<slug> --title "TASK-<id>: <story
+   title>" --body-file <file>`. Keep the body under 40 lines, with these headings:
+   - `## Why`: the story in one or two sentences, and its spec section;
+   - `## What changed`: what a user can do now, then the main code changes;
+   - `## How to try it`: the page, and the scenario or login that shows it;
+   - `## Verification`: the tests you ran, and what you checked in the running app;
+   - `## Follow-ups`: anything you noted and didn't fix.
+3. Add `PR: <url>` to the task notes, commit and push.
+4. Wait for the PR's checks with whatever your harness offers (T3's
+   `watch_pull_request`, or `gh pr checks <n> --watch`). Fix failures your change caused
+   and push. If a check fails on `main` too, say so in a PR comment and leave it.
+5. **Don't merge.** A person reviews and merges. When the PR merges, the task's Done
+   status reaches `main` with it.
+
 ## 8. Clean up
-`git -C "$MAIN" worktree remove --force <this worktree>`, `git -C "$MAIN" branch -d
-task/<slug>`, then archive this thread with `mcp__t3-code__t3_thread_organize`
+`git -C "$MAIN" worktree remove --force <this worktree>`, then delete the local branch:
+`git -C "$MAIN" branch -d task/<slug>` after a merge, or `-D` after opening a PR (the
+pushed branch and the PR stay). Then archive this thread with `mcp__t3-code__t3_thread_organize`
 `{action: "archive"}` (no threadId).
+
+## Addressing review comments
+When asked to address the review on a story's PR: make a worktree on the PR's branch,
+read every comment (`gh pr view <n> --comments`, and the inline ones with
+`gh api repos/{owner}/{repo}/pulls/<n>/comments`), fix what's right, and reply to
+what you disagree with, saying why. Run the tests, push, reply on the PR with what
+changed, then clean up the worktree.
 
 ## If you can't finish
 If the story can't be built, the review can't be made clean, or the merge fails: don't

@@ -27,6 +27,13 @@ Delete the job (`CronDelete`, or `mcp__t3-code__delete_scheduled_task`). Running
 archive). Say which ones are still running.
 
 ## One tick
+0. **With `Landing: pull requests`** (see the Project workflow section):
+   - `git -C <main> pull --rebase` first, so PRs merged on the server count as Done.
+   - After you commit backlog changes, push `main`. If the remote refuses (a protected
+     branch), push them to a `backlog-updates` branch instead, keep one PR open for it,
+     and say so in your reply.
+   - Count open story PRs (`gh pr list --json headRefName`, heads starting `task/`).
+     If there are N or more, start nothing and reply that reviews are the bottleneck.
 1. **In flight** = `git -C <main> branch --list 'task/*'` (BLOCKED stories keep their
    branch and still count). If ≥ N, reply in one short line and stop.
 2. **Inbox:** if someone wrote stories in a markdown file again (e.g. `TASKS.md`), import

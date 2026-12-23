@@ -7,7 +7,7 @@ then runs a small product team of agents that keeps shipping a working app to `m
 |---|---|---|---|
 | **Product Manager** | `product-manager` | Decides what to build: writes the spec, invents ideas once the spec runs out, turns them into stories, and files follow-ups from merged work. | A loop every 20 minutes |
 | **Engineering Manager** | `engineering-manager` | Decides who builds what, when: keeps N stories in flight and launches one Engineer thread and git worktree per story. | A loop every minute |
-| **Engineer** | `engineer` | Builds one story as a vertical slice with tests, reviews once, merges into `main`, syncs, then removes its worktree and archives its thread. | One T3 thread per story |
+| **Engineer** | `engineer` | Builds one story as a vertical slice with tests, reviews once, then merges into `main` or opens a PR (your choice), syncs, then removes its worktree and archives its thread. | One T3 thread per story |
 
 Your session is the factory floor: it runs both loops, so the Product Manager and
 Engineering Manager don't get threads of their own. `/factory` renames it
@@ -54,6 +54,11 @@ are already set up and in Engineer worktrees.
 
    Docs default to **Mintlify in `docs/`** without a question; the report says how to
    change that.
+
+   It also asks **how finished stories land**:
+   - **Pull requests**, for teams: each Engineer opens a PR for a person to review and
+     merge, and invented ideas wait as drafts until someone promotes them.
+   - **Merge automatically**, for solo work: Engineers merge into `main` themselves.
 
    It records each answer as a decision. For an existing app it detects the stack
    instead. To change the defaults, edit

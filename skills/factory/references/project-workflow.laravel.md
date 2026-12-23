@@ -8,6 +8,8 @@ worktree on a `task/<slug>` branch (the software-factory plugin: `factory` start
 `delegate_task` for story work. Each merge into `main` should leave something the user
 can click in the running dev app (here: http://localhost:8000).
 
+Landing: merge
+
 ## Set up a fresh worktree
 
 ```sh
