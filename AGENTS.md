@@ -43,7 +43,7 @@ Read `README.md` for how people use it.
 | `skills/ux-heuristics`, `skills/web-design-guidelines`, `skills/ux-copy` | Bundled third-party UX skills (MIT, MIT, Apache-2.0; `ux-copy` carries its own `LICENSE`). Don't edit them; see `THIRD_PARTY_NOTICES.md`. |
 | `LICENSE`, `THIRD_PARTY_NOTICES.md` | The kit is MIT; the notices file covers the bundled skills. |
 | `hooks/` | The SessionStart hook that offers `/factory` in repos that aren't set up yet. |
-| `.mcp.json` | MCP servers the plugin adds (Mintlify's public docs search). |
+| `.mcp.json` | MCP servers the plugin adds: Context7 (library docs) and Mintlify's public docs search. Keyless only; never commit an API key. |
 
 ## Working on the kit
 

@@ -34,6 +34,10 @@ local databases.
   logic + UI/API + tests. If the acceptance criteria are all backend, still ship the
   minimal UI that makes the behaviour usable, because the user judges progress by what
   they can click.
+- Before writing code, config or commands against a library, framework or CLI, look up
+  its current docs with the `context7` MCP server (resolve the library, then query it),
+  for the version in the project's lock file. Do it even when you feel sure: APIs change
+  faster than training data. Skip it for code that only reuses APIs already in the repo.
 - One feature test (or more) per acceptance criterion; choose test levels with the
   `phishy-testing` skill. If the story adds a screen, give it demo data the way
   `phishy-scenarios` describes (or the project's seeder). Run the full suite until green.

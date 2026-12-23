@@ -126,8 +126,17 @@ The checkups record their results in `backlog/docs/ux-audit.md` and
 
 ## MCP servers
 
-The plugin adds `mintlify-docs` (`https://www.mintlify.com/docs/mcp`). It searches
-Mintlify's public docs and needs no sign-in.
+The plugin adds two, and neither needs a sign-in:
+
+| Server | What it's for |
+|---|---|
+| `context7` (`https://mcp.context7.com/mcp`) | Current, version-specific docs for libraries and frameworks. The Engineer looks APIs up here before writing code against them. |
+| `mintlify-docs` (`https://www.mintlify.com/docs/mcp`) | Searches Mintlify's public docs, for writing the project's docs. |
+
+Context7 works without a key at a lower rate limit. If you hit the limit, get a free
+key at [context7.com/dashboard](https://context7.com/dashboard) and add it to your own
+config (`claude mcp add --scope user --transport http --header "Authorization: Bearer <key>" context7 https://mcp.context7.com/mcp`).
+Keys never go in this repo.
 
 ## Templates
 
