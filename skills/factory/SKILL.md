@@ -40,16 +40,28 @@ Skip this step if the repo already has a spec. Otherwise:
 - **If the repo already describes the product** (a README, notes, existing code), write a
   three- or four-line summary of what you think it is and ask the user to confirm or
   correct it.
-- **Otherwise ask in chat, in one message.** These are free-text answers, so don't use
-  `AskUserQuestion`. Wait for the reply before going on.
+- **Otherwise interview the user with the `grilling` skill**: rounds of numbered
+  questions in chat, each with your recommended answer, waiting for the reply between
+  rounds. These are free-text answers, so don't use `AskUserQuestion`. Round one is
+  these four (no recommendation for the first two; you can't know them yet):
   1. **What are you building?** One or two sentences.
   2. **Who is it for?** The main user, and what they're trying to get done.
   3. **What must the first version do?** The one or two things that make it useful.
      This becomes the core.
   4. **Anything to know?** Things it must *not* be or do, products you like or want to
      beat, designs, deadlines, integrations. Optional.
-- **Short answers are fine.** Fill gaps with sensible assumptions and list them in the
-  spec under *Assumptions*. Don't ask follow-up rounds.
+- **Then grill only what the core depends on.** Later rounds cover decisions the spec's
+  core and first stories can't be written without: who can see or change what, the
+  main nouns and how they relate, what "done" looks like for the core. Work out facts
+  yourself (the repo, the stack) instead of asking. Aim for two or three rounds in all.
+  Everything else becomes a sensible assumption listed under *Assumptions* in the spec;
+  the Product Manager can grill those later, one feature at a time.
+- **The user can stop at any time** ("go", "good enough", "just build it"). Stop, and
+  turn the open questions into *Assumptions*.
+- **Write it down here, not where `grilling` might suggest.** Agreed words go in the
+  spec's glossary, hard-to-reverse choices become accepted decisions
+  (`backlog decision create … -s accepted`). Don't create a separate `GLOSSARY.md` or
+  `docs/adr/`.
 - **Hand the answers to the Product Manager's Kickoff** (step 4), which writes the spec
   from them. The answers can also shape the stack questions: for example, a public API
   product suggests "API only", and a mobile-first product affects the frontend.
@@ -145,7 +157,8 @@ Tell the user:
 - how to steer: "pause the factory", "factory status", and editing the spec or backlog
   directly at any time;
 - skills that are always there on request: "make a launch video"
-  (`phishy-marketing-videos`), "is this spaghetti?" (`phishy-spaghetti-check`), "why is
+  (`phishy-marketing-videos`), "grill me on <feature>" (`grilling`, before the Product
+  Manager writes its stories), "is this spaghetti?" (`phishy-spaghetti-check`), "why is
   the suite slow?" (`phishy-test-health`) and "review my UI" (`web-design-guidelines`,
   `ux-heuristics`).
 

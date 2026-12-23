@@ -97,6 +97,12 @@ unasked:
 - **A product video.** Once the core has merged and the first audit is done, mention
   once in your tick reply that `phishy-marketing-videos` can record a launch video from
   the real app. File a story only if the user says yes.
+- **A grilling.** When the user asks to be grilled on a feature ("grill me on
+  invoicing"), interview them with the `grilling` skill before writing its stories.
+  Put agreed words in the spec's glossary and hard-to-reverse choices in
+  `backlog/decisions/`, then write the stories from the answers. Never grill in an
+  unattended tick: nobody is there to answer, so assume and write it under
+  *Assumptions*.
 
 ## Inventing ideas
 When the spec has run out, add **one** new feature per tick:

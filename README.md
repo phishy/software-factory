@@ -117,6 +117,7 @@ Every skill has a role that reaches for it. You can also ask for any of them dir
 | `web-design-guidelines` (by Vercel, bundled) | Code-level UX checklist: accessibility, forms, page states, layout shift. Fetches the latest Web Interface Guidelines each time. | The Engineer's UX pass, on every UI story |
 | `ux-heuristics` (by Wondel.ai, bundled) | Usability: Krug's laws, Nielsen's 10 heuristics, severity ratings, dark patterns. | The Engineer's UX pass, and the Product Manager's usability audit |
 | `ux-copy` (by Anthropic, bundled, Apache-2.0) | Words in the UI: buttons, errors, empty states, confirmations, onboarding, following the spec's *Voice* line. | The Engineer's UX pass |
+| `grilling` (by Matt Pocock, bundled) | Interviews you in rounds of numbered questions, each with a recommended answer, until nothing is left assumed. It looks facts up itself and only asks you for decisions. | `/factory`'s product questions; on request, "grill me on <feature>" before the Product Manager writes its stories |
 | `phishy-spaghetti-check` | Asks whether a behavior still lives in one place. It diagnoses only. | The Engineer before patching something already fixed twice; the Product Manager before filing a third bug about the same behavior |
 | `phishy-test-health` | Keeps the test suite fast and worth running. | The Product Manager's checkups: after the core merges, then every 10 stories |
 | `phishy-marketing-videos` | Product videos recorded from the real app and composed with Remotion. | On request. The Product Manager offers it once after the core ships. |
@@ -170,6 +171,6 @@ them to build apps in their own repo, not here. Test local changes with
 
 ## License
 
-MIT; see [LICENSE](LICENSE). The bundled `ux-heuristics`, `web-design-guidelines` (MIT) and `ux-copy`
-(Apache-2.0) skills come from other projects under their own licenses: see
+MIT; see [LICENSE](LICENSE). The bundled `ux-heuristics`, `web-design-guidelines`, `grilling` (MIT) and
+`ux-copy` (Apache-2.0) skills come from other projects under their own licenses: see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
