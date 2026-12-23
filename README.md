@@ -13,6 +13,22 @@ Your session is the factory floor: it runs both loops, so the Product Manager an
 Engineering Manager don't get threads of their own. `/factory` renames it
 "Factory floor (PM + EM loops)", and you can watch each Engineer in the sidebar.
 
+```mermaid
+flowchart LR
+    you(["You"]) -->|"/factory"| pm
+    subgraph floor["Factory floor: your session"]
+        pm["Product Manager<br/>loop every 20 min"]
+        em["Engineering Manager<br/>loop every minute"]
+    end
+    pm -->|"writes"| spec[("PRD.md / SPEC.md")]
+    pm -->|"writes stories"| backlog[("backlog/tasks")]
+    backlog -->|"To Do, dependencies met"| em
+    em -->|"launches one thread and worktree per story"| eng["Engineer threads<br/>task/a, task/b, task/c"]
+    eng -->|"merge, or a PR a person merges"| main[("main")]
+    main -->|"sync"| app(["Running app"])
+    eng -.->|"Follow-ups"| backlog
+```
+
 ## Install
 
 It works with **Claude Code** or **Codex**, running inside T3 Code.
@@ -83,6 +99,47 @@ Other commands:
 You can steer at any time by editing the spec or the backlog (`backlog browser`). To
 veto an invented idea, delete its spec section or tasks.
 
+## How a story moves
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "To Do" as todo
+    state "In Progress" as wip
+    state "PR open" as pr
+    state "Draft" as draft
+    state "Blocked" as blocked
+    state "Done on main" as done
+    [*] --> todo: Product Manager writes a story
+    [*] --> draft: invented idea, PR mode
+    draft --> todo: a person promotes it
+    todo --> wip: Engineering Manager launches an Engineer
+    wip --> done: merge mode
+    wip --> pr: PR mode
+    pr --> done: a person merges
+    wip --> blocked: can't finish
+    blocked --> wip: someone unblocks it
+    done --> [*]
+```
+
+Inside each Engineer thread:
+
+```mermaid
+flowchart TD
+    a["1. Understand the story<br/>write how each criterion will be proven"] --> b["2. Set up the worktree"]
+    b --> c["3. Build the vertical slice<br/>tests, demo data, docs"]
+    c --> d{"Changes the UI?"}
+    d -->|"yes"| e["4. UX pass<br/>guidelines, heuristics, copy"]
+    d -->|"no"| f
+    e --> f["5. Prove it works in the running app<br/>mark the task Done"]
+    f --> g["6. Review once<br/>only proven findings block"]
+    g --> h{"7. Land it"}
+    h -->|"merge"| i["Merge into main and sync"]
+    h -->|"pull requests"| j["Open a PR and wait for checks"]
+    i --> k["8. Remove the worktree, archive the thread"]
+    j --> k
+```
+
 ## Principles
 
 - **A story is a vertical slice.** When it merges, a user can do something new in the
@@ -101,8 +158,11 @@ veto an invented idea, delete its spec section or tasks.
   users would feel and notes the rest. The Product Manager turns those notes into polish
   stories. It also runs a scored usability audit of the whole app once the core merges,
   and again every 10 stories.
-- **Review once, then ship.** Every extra review pass finds more edge cases. Fix the
-  real bugs, note the rest as follow-ups, and merge.
+- **Prove it works.** Before a story is Done, the Engineer does what the story says in
+  the running app and reads the real result. Passing tests alone don't count.
+- **Review once, then ship.** Every extra review pass finds more edge cases. A finding
+  blocks only if it's proven by a failing test or a reproduction, or it's plainly a
+  security hole or data loss. The rest become follow-ups.
 - **Roles don't overlap.** Only the Product Manager writes stories, only the Engineering
   Manager launches Engineers, and only Engineers write app code.
 - **Write rules down, not in chat.** Backlog rules live in
@@ -173,6 +233,12 @@ them to build apps in their own repo, not here. Test local changes with
 - **The loops:** in Claude Code they're session cron jobs, so keep the factory session
   open (they expire after 30 days). In Codex they're T3 scheduled tasks, which keep
   running until you pause the factory.
+
+## Credits
+
+Some Engineer rules (prove it works, fix root causes, attack the premise, plain prose,
+"the bar in your brief is the whole bar") are adapted from
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan.
 
 ## License
 

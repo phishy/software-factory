@@ -22,6 +22,10 @@ The project's own commands live in `CLAUDE.md`/`AGENTS.md` under **Project workf
 - `backlog task <ID> --plain`: description, PRD/spec pointer, acceptance criteria, deps.
 - Read `backlog/docs/How-to-work-this-backlog.md`, the spec section it points to, and
   `CLAUDE.md`/`AGENTS.md`.
+- **Decide what "done" means before you build.** For each acceptance criterion, write one
+  line: the test that proves it, and what you'll see in the running app when it works.
+  Put them in the task notes (`--append-notes "Proof: …"`). You check against these in
+  step 5, and the PR's Verification section quotes them.
 - Stay strictly inside this story. Other stories are being built at the same time; don't
   build their screens, tables or settings "while you're there".
 
@@ -45,6 +49,17 @@ local databases.
   skill: the screen's page, and its light and dark screenshots. If the project has no
   **Docs** heading in its Project workflow yet, skip this and add a `Follow-ups:` note
   that the docs need setting up.
+- **Fixing a bug? Fix the root cause.**
+  - Reproduce it first, with a failing test when you can.
+  - Ask "why" until the answer is a wrong decision in the code: the first place the
+    system did something it shouldn't, or failed to handle a state it should.
+  - Is the state that triggered it legitimate? If yes, handle it where the code broke.
+    If it should never exist, a guard there hides the bug; find what produced it.
+    Guards, retries, swallowed errors and clamped values are the usual ways to hide one.
+  - Fix every place with the same fault, not just the one reported.
+- **Two fixes failed? Attack the premise.** Write down the one sentence both attempts
+  assumed. Find an observation that would come out differently if it were false, and
+  make it before you try a third fix.
 - **Fixing something that has been fixed before?** If this story changes a behaviour that
   earlier stories already patched twice (check `git log` on the files and the related
   tasks' notes), run `phishy-spaghetti-check` before patching again.
@@ -89,17 +104,32 @@ Interface Guidelines before you mark it Done:
 - If your fixes change how a screen looks, retake its docs screenshots.
 - Skip this step for stories with no UI, such as an API or a background job.
 
-## 5. Mark the task Done (on this branch)
+## 5. Prove it works, then mark the task Done (on this branch)
+Check each "Proof:" line from step 1 against the real thing, not a stand-in:
+- Run the app from this worktree (or a browser test that drives it), do what the story
+  says as a user would, and read the actual result on screen or in the database.
+  "Tests pass" and "it compiles" are not proof.
+- If a check fails, suspect how you checked before you suspect the system, then fix it.
+- If you can't run the app here, say so in the task notes instead of claiming it works.
+
+Then:
 `backlog task edit <ID> --check-ac 1 --check-ac 2 … -s Done` (every AC), plus
 `--append-notes "…"` for any spec ambiguity you resolved and how. Commit with the code.
 Don't edit other tasks.
 
 ## 6. Review once, then ship
+**The bar in this skill is the whole bar.** Add no review round, sign-off or check on
+top of it.
+
 Review **once** on this branch vs `main`: the `code-review` skill in Claude Code, or
 `codex review --base main` in Codex (if neither exists, review `git diff main...` yourself
-for correctness bugs only). Fix real bugs it finds
-(wrong behaviour, data loss, security, broken ACs), rerun the tests, commit. Don't
-review again: every reviewer pass finds more edge cases, and looping on them kept
+for correctness bugs only).
+- **A finding blocks only if it's proven:** you reproduced it (a failing test, or steps
+  in the running app), or it's plainly a security hole or data loss. Fix those, add the
+  test, rerun the suite, commit.
+- **Everything else is a follow-up,** however plausible it sounds.
+
+Don't review again: every reviewer pass finds more edge cases, and looping on them kept
 features off `main` for hours while the user had nothing to click. Record anything you
 didn't fix with `backlog task edit <ID> --append-notes "Follow-ups: …"` (the Product
 Manager turns real ones into stories) and go to merge.
@@ -130,7 +160,8 @@ Read the `Landing:` line in the Project workflow section. `merge` (or no line): 
    - `## Why`: the story in one or two sentences, and its spec section;
    - `## What changed`: what a user can do now, then the main code changes;
    - `## How to try it`: the page, and the scenario or login that shows it;
-   - `## Verification`: the tests you ran, and what you checked in the running app;
+   - `## Verification`: each "Proof:" line from step 1 and what you saw, plus the
+     tests you ran;
    - `## Follow-ups`: anything you noted and didn't fix.
 3. Add `PR: <url>` to the task notes, commit and push.
 4. Wait for the PR's checks with whatever your harness offers (T3's
@@ -157,5 +188,9 @@ If the story can't be built, the review can't be made clean, or the merge fails:
 merge and don't clean up. In `$MAIN` run `backlog task edit <ID> --append-notes
 "BLOCKED on task/<slug>: <reason>"` (status stays In Progress), commit only that task
 file, and stop. The branch stays so the Engineering Manager counts it and the user can look.
+
+Write commit messages, task notes and PR text plainly: short sentences, the concrete
+word, the number instead of "significantly", one name per thing, no filler ("in order
+to", "it's worth noting"), no hype ("robust", "seamless", "leverage").
 
 Commit messages end with the co-author line your harness asks for.

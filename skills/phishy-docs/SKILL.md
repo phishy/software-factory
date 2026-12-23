@@ -106,3 +106,18 @@ Put the picture where the page describes that screen, usually right under its he
 ```
 
 Pages about the command line, config files or other services' consoles don't need a picture.
+
+## Plain prose
+
+Docs pages are read by people trying to get something done. Before committing a page,
+scan it for these and rewrite:
+- hype and AI vocabulary: robust, seamless, powerful, crucial, delve, leverage, utilize,
+  enhance, showcase;
+- "serves as", "boasts", "features" where "is" or "has" will do;
+- filler: "in order to", "it's important to note that", "simply", "just";
+- vague claims: say what it does and give the number;
+- trailing "-ing" phrases that add no fact ("…, ensuring a smooth experience");
+- more than one name for the same thing (use the spec's glossary);
+- passive voice where the actor matters ("Click **Save**", not "Changes can be saved").
+
+Use sentence-case headings and one idea per sentence.
