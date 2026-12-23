@@ -49,7 +49,8 @@ local databases.
   earlier stories already patched twice (check `git log` on the files and the related
   tasks' notes), run `phishy-spaghetti-check` before patching again.
   - If the rule turns out to live in several places, move it into the one place the
-    check names, as part of this story.
+    check names, as part of this story, following the check's rules for unattended
+    runs (copies that disagree keep their behaviour and go in a `Follow-ups:` note).
   - If that's too big for this story, patch it minimally and add a `Follow-ups:` note
     with the check's verdict.
 - Never edit a migration that is already on `main`; add a new one.

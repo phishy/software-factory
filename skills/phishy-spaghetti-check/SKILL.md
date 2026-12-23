@@ -46,6 +46,11 @@ A change can look fine in its own diff and still be the latest layer on a behavi
 
 **Diagnose only.** Ask before changing any code.
 
+**When nobody is there to ask** (an unattended story thread, a loop):
+- You may move the rule into its one place as part of the current work, but only where every copy agrees, so behavior doesn't change.
+- Where copies disagree, keep today's behavior for each caller and add a `Follow-ups:` note to the task: the input, what each copy does, and which you'd pick. A person or the Product Manager makes that call as a story.
+- If the move is too big for the current work, make the minimal patch and put the verdict in the `Follow-ups:` note.
+
 ## Report
 
 - **Behavior:** the one sentence.
