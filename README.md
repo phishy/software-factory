@@ -106,18 +106,23 @@ veto an invented idea, delete its spec section or tasks.
 
 ## Supporting skills
 
-| Skill | What it does |
-|---|---|
-| `backlog-stories` | The story format both managers and the Engineer follow. It also sets up Backlog.md and imports a markdown checklist such as `TASKS.md`. |
-| `web-design-guidelines` (by Vercel, bundled) | The code-level UX checklist the Engineer runs on UI changes. It fetches the latest Web Interface Guidelines each time. |
-| `ux-heuristics` (by Wondel.ai, bundled) | Usability: Krug's laws, Nielsen's 10 heuristics, severity ratings, dark patterns. Used in the Engineer's UX pass and the Product Manager's audits. |
-| `ux-copy` (by Anthropic, bundled, Apache-2.0) | Words in the UI: buttons, errors, empty states, confirmations, onboarding. The Engineer checks new copy against it, using the spec's *Voice* line. |
-| `phishy-testing` | Unit and feature tests for every change; browser tests only for a short list of critical flows. |
-| `phishy-test-health` | Keeps the test suite fast and worth running. |
-| `phishy-scenarios` | Named, realistic app states shared by dev logins, browser tests, docs screenshots and videos. |
-| `phishy-docs` | Keeps user docs current, with light and dark screenshots. On Mintlify, it uses Mintlify's own skill, MCP and CLI. |
-| `phishy-marketing-videos` | Product videos recorded from the real app and composed with Remotion. |
-| `phishy-spaghetti-check` | Asks whether a behavior still lives in one place. It diagnoses only. |
+Every skill has a role that reaches for it. You can also ask for any of them directly.
+
+| Skill | What it does | Who uses it, and when |
+|---|---|---|
+| `backlog-stories` | The story format, the Backlog.md setup, and importing a markdown checklist such as `TASKS.md`. | `factory`, the Product Manager and the Engineering Manager |
+| `phishy-testing` | Unit and feature tests for every change; browser tests only for a short list of critical flows. | The Engineer, on every story |
+| `phishy-scenarios` | Named, realistic app states shared by dev logins, browser tests, docs screenshots and videos. | The Engineer, when a story adds a screen |
+| `phishy-docs` | Keeps user docs current, with light and dark screenshots. On Mintlify, it uses Mintlify's own skill, MCP and CLI. | The Engineer, on every change users can see |
+| `web-design-guidelines` (by Vercel, bundled) | Code-level UX checklist: accessibility, forms, page states, layout shift. Fetches the latest Web Interface Guidelines each time. | The Engineer's UX pass, on every UI story |
+| `ux-heuristics` (by Wondel.ai, bundled) | Usability: Krug's laws, Nielsen's 10 heuristics, severity ratings, dark patterns. | The Engineer's UX pass, and the Product Manager's usability audit |
+| `ux-copy` (by Anthropic, bundled, Apache-2.0) | Words in the UI: buttons, errors, empty states, confirmations, onboarding, following the spec's *Voice* line. | The Engineer's UX pass |
+| `phishy-spaghetti-check` | Asks whether a behavior still lives in one place. It diagnoses only. | The Engineer before patching something already fixed twice; the Product Manager before filing a third bug about the same behavior |
+| `phishy-test-health` | Keeps the test suite fast and worth running. | The Product Manager's checkups: after the core merges, then every 10 stories |
+| `phishy-marketing-videos` | Product videos recorded from the real app and composed with Remotion. | On request. The Product Manager offers it once after the core ships. |
+
+The checkups record their results in `backlog/docs/ux-audit.md` and
+`backlog/docs/test-health.md`, and `/factory status` shows the latest of each.
 
 ## MCP servers
 

@@ -41,6 +41,13 @@ local databases.
   skill: the screen's page, and its light and dark screenshots. If the project has no
   **Docs** heading in its Project workflow yet, skip this and add a `Follow-ups:` note
   that the docs need setting up.
+- **Fixing something that has been fixed before?** If this story changes a behaviour that
+  earlier stories already patched twice (check `git log` on the files and the related
+  tasks' notes), run `phishy-spaghetti-check` before patching again.
+  - If the rule turns out to live in several places, move it into the one place the
+    check names, as part of this story.
+  - If that's too big for this story, patch it minimally and add a `Follow-ups:` note
+    with the check's verdict.
 - Never edit a migration that is already on `main`; add a new one.
 - Commit dependency lock files together with the manifest change that caused them.
 

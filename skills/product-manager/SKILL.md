@@ -56,6 +56,11 @@ Do as much of this as is needed, then stop. Reply in one line if nothing changed
    real bugs or gaps as new stories, linking the original task. UX issues a user would
    notice count as real; batch small ones per screen into one "polish <screen>" story.
    Fold spec clarifications back into the spec. Ignore nitpicks.
+   - **Third time on the same behaviour?** Run `phishy-spaghetti-check` before filing a
+     third bug or follow-up story about the same behaviour, or a story touching code
+     that two recent stories already patched. If its verdict is that the rule lives in
+     several places, file **one** story that consolidates it where the check says it
+     should live, instead of another patch.
 2. **Keep the queue full.** Count `To Do` stories whose dependencies are all Done or In
    Progress. If there are fewer than twice the Engineering Manager's in-flight limit:
    - write stories for spec sections that have none yet, in spec order;
@@ -63,8 +68,11 @@ Do as much of this as is needed, then stop. Reply in one line if nothing changed
 3. **Groom.** Fix stories that aren't vertical slices: merge backend-only ones into the
    story that uses them, and split ones with more than about 7 ACs. Add dependencies
    `--dep` misses. Never edit a task that is In Progress or Done.
-4. **Usability audit.** Run one when the core stories have all merged, and again after
-   every 10 more merged stories.
+4. **Checkups.** Run both when the core stories have all merged, and again after every
+   10 more merged stories. Parallel Engineers make the app and its test suite grow fast;
+   these catch the drift.
+
+   **Usability audit**
    - Walk the app's main flows in the running app (or by reading the screens if you
      can't run it) with the `ux-heuristics` skill.
    - Score it out of 10, and record the date, score and top issues in
@@ -73,7 +81,22 @@ Do as much of this as is needed, then stop. Reply in one line if nothing changed
      heuristic it breaks and the fix.
    - Batch small issues per screen into one "polish <screen>" story.
    - Never file a dark pattern as an idea.
+
+   **Test health**
+   - Run the `phishy-test-health` skill: time the suite, and find the slowest tests,
+     tests at the wrong level, duplicates and tests that prove nothing.
+   - Record the date, total time and top findings in `backlog/docs/test-health.md`.
+   - File stories labelled `tests` when the suite has slowed noticeably since the last
+     checkup, when a full run takes more than a few minutes locally, or when it finds
+     tests that prove nothing. Batch small fixes into one story.
 5. **Commit** only `backlog/` and the spec: `Product: <what changed>`.
+
+## Things you only offer
+Some skills need the user's direction or taste, so you offer them, never file them
+unasked:
+- **A product video.** Once the core has merged and the first audit is done, mention
+  once in your tick reply that `phishy-marketing-videos` can record a launch video from
+  the real app. File a story only if the user says yes.
 
 ## Inventing ideas
 When the spec has run out, add **one** new feature per tick:

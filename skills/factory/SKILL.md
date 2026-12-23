@@ -143,13 +143,19 @@ Tell the user:
 - how long the loops live: `CronCreate` jobs end with this session and expire after 30
   days; T3 scheduled tasks keep running until paused or deleted;
 - how to steer: "pause the factory", "factory status", and editing the spec or backlog
-  directly at any time.
+  directly at any time;
+- skills that are always there on request: "make a launch video"
+  (`phishy-marketing-videos`), "is this spaghetti?" (`phishy-spaghetti-check`), "why is
+  the suite slow?" (`phishy-test-health`) and "review my UI" (`web-design-guidelines`,
+  `ux-heuristics`).
 
 ## Status
 - In flight: the `task/*` branches, and the tasks that are In Progress.
 - Merged since the last status: `git log --merges`.
 - Blocked tasks (notes containing `BLOCKED`).
 - `To Do` count, and the next few eligible stories.
+- The latest checkups: the usability score (`backlog/docs/ux-audit.md`) and the suite
+  time (`backlog/docs/test-health.md`), if they exist yet.
 - Whether the loops are running (`CronList`, or `mcp__t3-code__list_scheduled_tasks`).
 
 Keep it to a short table and one or two sentences.
