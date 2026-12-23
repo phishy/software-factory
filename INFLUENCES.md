@@ -40,8 +40,8 @@ Be honest here; this list is the roadmap.
   process's own bugs hard to fix. This kit owns the process. That's the point of it, but
   every rule we add costs control, so each one has to earn its place.
 - **They're small and composable.** Each of their skills works alone. Ours lean on one
-  another and on `/factory` having run first. The Engineer should work on a ticket a
-  person hands it, with no factory running.
+  another. The Engineer now works on its own (0.18.0); the others still assume
+  `/factory` has run.
 - **They work anywhere.** Theirs run in any agent; ours need T3 Code for threads.
 - **Their trackers are pluggable.** Pocock's `to-tickets`, `triage` and
   `setup-matt-pocock-skills` write to GitHub Issues, Linear or a local file. We only
@@ -81,7 +81,8 @@ Be honest here; this list is the roadmap.
 
 The gaps above, in the order we'd take them:
 
-1. The Engineer works on a ticket a person hands it, with no `/factory` run first.
+1. ~~The Engineer works on a ticket a person hands it, with no `/factory` run first.~~
+   Done in 0.18.0: see "Started by hand" in `skills/engineer`.
 2. A tracker slot: Backlog.md by default, with GitHub Issues or Linear as options.
 3. A retro step that turns finished stories' notes into proposed skill edits.
 4. Loops that survive the session: triggered by tracker and PR changes, on a runner

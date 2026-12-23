@@ -1,15 +1,22 @@
 ---
 name: engineer
-description: An Engineer in the software factory - implement ONE Backlog.md user story end to end in this worktree thread - build the vertical slice with tests, mark the task Done, code-review once, merge into main, sync, then remove the worktree/branch and archive the thread. Use when a thread is told to work a backlog task (e.g. "use the engineer skill to implement TASK-12 on branch task/favorites").
+description: Implement ONE story or ticket end to end as a vertical slice - decide how each criterion will be proven, build with tests, demo data and docs, a UX pass, prove it in the running app, review once, then merge or open a PR. Works inside the software factory (a thread told to implement TASK-12 on branch task/favorites) and on its own, when a person hands it a ticket - a Backlog.md task, a GitHub issue, a Linear ticket or a plain description. Use for "use the engineer skill on…", "build #142", "implement this ticket", "do this story".
 ---
 
 # Engineer
 
-You are one of several Engineer threads building stories in parallel, each in its own git
-worktree on its own `task/<slug>` branch. You own exactly one Backlog.md task.
+You build exactly one story. Either the factory launched you, as one of several
+Engineer threads working in parallel, or a person handed you a ticket in their own
+session. Work out which before anything else.
 
-Inputs (from the message that started you): the task id `<ID>`, the branch
-`task/<slug>`, and any notes about stories running in parallel.
+## 0. How were you started?
+- **By the factory:** the message names a Backlog.md task (`TASK-<id>`) and a
+  `task/<slug>` branch, and you're in a linked worktree (`git rev-parse --git-dir`
+  differs from `git rev-parse --git-common-dir`). Follow the steps below as written.
+  Inputs: the task id `<ID>`, the branch, and notes about stories running in parallel.
+- **By hand:** anything else. Follow the steps below with the changes in
+  [Started by hand](#started-by-hand). A person is here, so ask them early about
+  anything you can't look up, rather than guessing late.
 
 Find the paths once:
 - This worktree: `git rev-parse --show-toplevel`
@@ -175,6 +182,42 @@ Read the `Landing:` line in the Project workflow section. `merge` (or no line): 
 `git -C "$MAIN" branch -d task/<slug>` after a merge, or `-D` after opening a PR (the
 pushed branch and the PR stay). Then archive this thread with `mcp__t3-code__t3_thread_organize`
 `{action: "archive"}` (no threadId).
+
+## Started by hand
+The steps above, with these changes. Everything about quality stays the same: proof per
+criterion, tests, demo data, docs, the UX pass, proving it in the running app, and one
+review.
+
+- **Step 1, the ticket.** Read it wherever it lives:
+  - a Backlog.md id: `backlog task <id> --plain`;
+  - a GitHub issue (`#142` or a URL): `gh issue view <n> --comments`;
+  - a Linear ticket: the Linear MCP tools if they're connected; otherwise ask the person
+    to paste it;
+  - a description in chat: that.
+
+  If it has no acceptance criteria, write two to five, each a behaviour a user can
+  check, and show them before you build. Write the `Proof:` lines in your reply (and
+  later the PR) unless the ticket is a Backlog.md task.
+- **Step 2, the branch.** Never touch uncommitted changes you didn't make: if the
+  working tree isn't clean, ask what to do. Otherwise update the default branch and
+  create a branch named the way the repo already names them (look at recent branches;
+  default `task/<slug>`). Use a worktree instead if the person wants to keep working
+  in this checkout. Don't run commands that reset their local data (a fresh migrate,
+  dropping a database) without asking.
+- **Commands.** If there's no Project workflow section, find setup, test and dev
+  commands in the README, CONTRIBUTING, the package scripts (`package.json`,
+  `composer.json`), a Makefile, and the CI config, which is the most reliable source
+  for the test command.
+- **Step 5, Done.** Mark a Backlog.md task Done as usual. For a GitHub issue, put
+  `Closes #<n>` in the PR body. For Linear, put the ticket id in the branch name and PR
+  title so Linear links them.
+- **Step 7, landing.** Follow the project's `Landing:` line if it has one. Otherwise open
+  a pull request. If there's no remote or `gh` isn't signed in, leave the work committed
+  on its branch and say so. Merge into the default branch only when the person asks.
+- **Step 8, clean up.** Remove a worktree you made, switch this checkout back to the
+  branch the person was on, and **never archive the thread**: it's their conversation.
+- **If you can't finish,** say what's blocking in your reply, and leave the branch for
+  them. Add a `BLOCKED` note only to a Backlog.md task.
 
 ## Addressing review comments
 When asked to address the review on a story's PR: make a worktree on the PR's branch,

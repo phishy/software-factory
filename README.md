@@ -7,7 +7,7 @@ then runs a small product team of agents that keeps shipping a working app to `m
 |---|---|---|---|
 | **Product Manager** | `product-manager` | Decides what to build: writes the spec, invents ideas once the spec runs out, turns them into stories, and files follow-ups from merged work. | A loop every 20 minutes |
 | **Engineering Manager** | `engineering-manager` | Decides who builds what, when: keeps N stories in flight and launches one Engineer thread and git worktree per story. | A loop every minute |
-| **Engineer** | `engineer` | Builds one story as a vertical slice with tests, reviews once, then merges into `main` or opens a PR (your choice), syncs, then removes its worktree and archives its thread. | One T3 thread per story |
+| **Engineer** | `engineer` | Builds one story as a vertical slice with tests, reviews once, then merges into `main` or opens a PR (your choice), syncs, then removes its worktree and archives its thread. | One T3 thread per story, or [your own session](#use-the-engineer-without-the-factory) |
 
 Your session is the factory floor: it runs both loops, so the Product Manager and
 Engineering Manager don't get threads of their own. `/factory` renames it
@@ -98,6 +98,26 @@ Other commands:
 
 You can steer at any time by editing the spec or the backlog (`backlog browser`). To
 veto an invented idea, delete its spec section or tasks.
+
+## Use the Engineer without the factory
+
+You don't need `/factory` to get the Engineer's way of working. In any repo with the
+plugin installed, hand it a ticket:
+
+```
+use the engineer skill on #142
+build this Linear ticket: <link>
+implement: people can export their entries as CSV
+```
+
+It reads the ticket (Backlog.md, GitHub issue, Linear, or plain text), writes acceptance
+criteria if there are none and shows them to you, works on its own branch, and goes
+through the same steps as in the factory: tests, demo data, docs, the UX pass, proving
+it in the running app, and one review. It ends with a pull request, and it never
+touches your `main` or uncommitted changes.
+
+This is the easiest way for a team to start: try the Engineer on real tickets, and turn
+on the loops once you trust it.
 
 ## How a story moves
 
