@@ -236,9 +236,12 @@ them to build apps in their own repo, not here. Test local changes with
 
 ## Credits
 
-Some Engineer rules (prove it works, fix root causes, attack the premise, plain prose,
-"the bar in your brief is the whole bar") are adapted from
-[pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan.
+This kit borrows from Matt Pocock's [skills](https://github.com/mattpocock/skills)
+(the bundled `grilling` interview) and from
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (prove it
+works, fix root causes, attack the premise, plain prose, "the bar in your brief is the
+whole bar"). [INFLUENCES.md](INFLUENCES.md) records what we took, what we left out,
+what they do better, and what we plan to borrow next.
 
 ## License
 
