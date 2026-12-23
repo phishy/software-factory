@@ -3,6 +3,36 @@
 Install the plugin in a repo and run `/factory`. It sets up a backlog of user stories,
 then runs a small product team of agents that keeps shipping a working app to `main`.
 
+## TL;DR: what happens when you add it to a repo
+
+1. **It offers to start.** Open a session in a repo that isn't set up and the agent asks
+   whether to run `/factory`. Say yes, or type `/factory`.
+2. **It interviews you** in short rounds, each question with a suggested answer: what
+   you're building, who it's for, what v1 must do, what to avoid. Say "go" when you've
+   said enough.
+3. **It asks about the stack and how work lands.** Defaults: Laravel, Inertia + React +
+   shadcn/ui, Postgres (SQLite locally), Pest, Mintlify docs. Finished work lands as
+   **pull requests** (teams) or **auto-merges** (solo).
+4. **It sets up the repo:** a spec (`PRD.md`), a Backlog.md backlog of user stories,
+   recorded decisions, and workflow rules in `CLAUDE.md`, all committed.
+5. **It starts the team:**
+   - the **Product Manager** (every 20 min) writes stories. The first one creates the
+     app. Later it invents ideas, which wait for your OK in PR mode, and runs UX and
+     test-health checkups.
+   - the **Engineering Manager** (every minute) launches one **Engineer** thread per
+     story, each in its own worktree, 3 to 5 at a time. Watch them in the sidebar.
+6. **Each Engineer builds one clickable slice:** it decides how to prove each
+   requirement, builds it with tests, demo data and docs, does a UX pass, checks it in
+   the running app, reviews once, then merges or opens a PR.
+7. **You** click around the growing app, review PRs, and steer by editing the spec or
+   backlog. `/factory status`, `/factory pause` and `/factory resume` control it.
+
+**No factory needed for the Engineer.** In any repo, say "use the engineer skill on
+#142" and you get the same steps, ending in a PR. See
+[Use the Engineer without the factory](#use-the-engineer-without-the-factory).
+
+## The team
+
 | Role | Skill | What it does | Runs as |
 |---|---|---|---|
 | **Product Manager** | `product-manager` | Decides what to build: writes the spec, invents ideas once the spec runs out, turns them into stories, and files follow-ups from merged work. | A loop every 20 minutes |
@@ -58,10 +88,13 @@ are already set up and in Engineer worktrees.
 ## What `/factory` does
 
 1. **Preflight.** Checks for git, T3 Code's thread tools and the `backlog` CLI.
-2. **Product.** It asks what you're building, who it's for, what the first version must
-   do, and anything it must not be. If the repo already describes the product, it
-   shows you a short summary to confirm or correct instead. Your answers become the
-   spec's vision and core.
+2. **Product.** It interviews you in rounds with the bundled `grilling` skill: numbered
+   questions, each with a suggested answer, so "yes" accepts it. Round one asks what
+   you're building, who it's for, what the first version must do, and anything it must
+   not be. Later rounds (two or three in all) cover only what the core depends on. Say
+   "go" at any time; open questions become *Assumptions* in the spec. If the repo
+   already describes the product, it shows you a short summary to confirm or correct
+   instead.
 3. **Stack.** For a new project it asks four questions:
    - backend: **Laravel** by default;
    - frontend: **Inertia + React + shadcn/ui** by default (Laravel's React starter kit);
