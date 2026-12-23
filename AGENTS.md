@@ -41,6 +41,7 @@ Read `README.md` for how people use it.
 | `skills/backlog-stories/` | The story format both roles follow, the backlog rules doc and the markdown import script. |
 | `skills/phishy-*` | Quality skills: testing, test health, scenarios, docs, videos, spaghetti check. |
 | `skills/ux-heuristics`, `skills/web-design-guidelines`, `skills/ux-copy`, `skills/grilling` | Bundled third-party skills (MIT, MIT, Apache-2.0, MIT; `ux-copy` carries its own `LICENSE`). Don't edit them; see `THIRD_PARTY_NOTICES.md`. |
+| `assets/` | The README header (`header.png`) and the script that draws it (`header.py`). Change the script and export again; don't edit the PNG. |
 | `INFLUENCES.md` | What we borrowed from other skill collections, what we left out, and what they do better. Update it when you borrow something or decide not to. |
 | `LICENSE`, `THIRD_PARTY_NOTICES.md` | The kit is MIT; the notices file covers the bundled skills. |
 | `hooks/` | The SessionStart hook that offers `/factory` in repos that aren't set up yet. |

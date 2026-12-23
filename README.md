@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/header.png" alt="Software Factory: a poster of a factory at sunrise. Ideas ride in on a conveyor belt, robot arms turn them into stories and code, and finished apps roll out." width="100%">
+</p>
+
 # software-factory
 
 Install the plugin in a repo and run `/factory`. It sets up a backlog of user stories,
