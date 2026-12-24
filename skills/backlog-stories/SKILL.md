@@ -11,11 +11,21 @@ holds the details; tasks hold *what a user can do* and *how we know it works*.
 Never keep the backlog as a markdown checklist.
 
 ## Story format (one task = one story = one branch)
-- **Title:** a user outcome, "I can …" (or "<role> can …"). Never a technical step
-  ("Migration: add X", "Create FooService").
-- **Description:** 1–2 sentences of what the user does, then `Spec: <doc> §x.y`.
+Titles, descriptions and acceptance criteria follow the `phishy-issues` skill: a bug is
+titled by its symptom, a feature by who can do what, and every description has a
+plain-language **Summary** above its **Technical details**, so people who don't read
+code can follow the backlog too.
+- **Type:** `--type feature` for a story, `--type bug` for something that works wrong
+  today (security holes included), `--type task` for work no user sees.
+- **Title:** a story is a user outcome, "I can …" (or "<role> can …"), never a technical
+  step ("Migration: add X", "Create FooService"). A bug is the symptom, present tense:
+  "Saving a draft with an emoji in its title loses the draft", not what it should do.
+- **Description:** `### Summary` (who, what they can do or what goes wrong, why it
+  matters; plain words), for a bug **Expected**/**Actual** and `### Steps to reproduce`,
+  then `### Technical details` with `Spec: <doc> §x.y`, and for a bug the cause (marked
+  "Suspected" until proven) and where it is.
 - **Acceptance criteria:** behaviour, not code. One `--ac` per check; each becomes a
-  feature test. 2–7 of them.
+  feature test. 2–7 of them. A bug's first one is its symptom gone.
 - **Labels:** `core` (the minimum app everything else builds on) or `backlog`, plus
   `phase-N` matching the spec section.
 - **Dependencies:** `--dep` only on stories whose feature this one truly needs.
@@ -23,11 +33,17 @@ Never keep the backlog as a markdown checklist.
   story would only add schema or a service, merge it into the story that uses it.
 
 ```sh
-backlog task create "I can start my usual tasks with one click" \
-  -d $'Save the current timer as a favorite; click a chip to start it.\n\nSpec: PRD.md §6.7' \
+backlog task create "I can start my usual tasks with one click" --type feature \
+  -d $'### Summary\nPeople who track the same few tasks every day can save a timer as a favorite and start it again with one click, instead of retyping it.\n\n### Technical details\nSpec: PRD.md §6.7. Favorites are per user.' \
   --ac "starting a favorite stops any running timer" \
   --ac "shortcuts are ignored while typing" \
   -l backlog,phase-8 --dep task-5,task-6
+
+backlog task create "Saving a draft with an emoji in its title loses the draft" --type bug \
+  -d $'### Summary\nAnyone who puts an emoji in a draft\'s title loses everything they wrote when they save. It happens every time.\n\n**Expected:** the draft saves with its title.\n**Actual:** the editor closes and the draft is gone.\n\n### Steps to reproduce\n1. New draft, title "Launch 🚀".\n2. Type a paragraph, press Save.\n\n### Technical details\n**Cause:** Suspected: the title column isn\'t utf8mb4.\n**Where:** database/migrations/…_create_drafts_table.php' \
+  --ac "a draft whose title has an emoji saves and reopens with its title and body" \
+  --ac "a draft that fails to save keeps its text in the editor and shows why" \
+  -l backlog
 ```
 Use real newlines in `-d` (`$'…'`); commas inside one `--ac` are fine.
 

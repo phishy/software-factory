@@ -235,6 +235,7 @@ Every skill has a role that reaches for it. You can also ask for any of them dir
 | Skill | What it does | Who uses it, and when |
 |---|---|---|
 | `backlog-stories` | The story format, the Backlog.md setup, and importing a markdown checklist such as `TASKS.md`. | `factory`, the Product Manager and the Engineering Manager |
+| `phishy-issues` | One shape for every bug, story and task in any tracker: bugs titled by the symptom, stories by who can do what, a plain-language Summary above the Technical details, and acceptance criteria that decide Done. | The Product Manager, writing stories and filing bugs; the Engineer, when a ticket is hard to follow |
 | `phishy-testing` | Unit and feature tests for every change; browser tests only for a short list of critical flows. | The Engineer, on every story |
 | `phishy-scenarios` | Named, realistic app states shared by dev logins, browser tests, docs screenshots and videos. | The Engineer, when a story adds a screen |
 | `phishy-docs` | Keeps user docs current, with light and dark screenshots. On Mintlify, it uses Mintlify's own skill, MCP and CLI. | The Engineer, on every change users can see |

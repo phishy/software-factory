@@ -1,6 +1,6 @@
 # Influences
 
-This kit borrows from two popular skill collections. This page records what we took,
+This kit borrows mostly from two popular skill collections, and from a few single skills. This page records what we took,
 what we left out and why, and what they do better than we do. Update it whenever we
 borrow something, decide not to, or find that one of them got there first.
 
@@ -9,6 +9,9 @@ borrow something, decide not to, or find that one of them got there first.
 - **pstack by Lauren Tan** (poteto): <https://github.com/cursor/plugins/tree/main/pstack>
   (MIT). One agent's working style: about 50 principles, playbooks and review skills,
   entered through `/poteto-mode`. Read at `48669ee` (2026-12-22).
+- **Issue-writing skills** found on skills.sh: tldraw's `write-issue`
+  (<https://github.com/tldraw/tldraw/tree/main/skills/write-issue>) and riekelt's
+  `writing-issues` (<https://github.com/riekelt/technical-writer>, MIT). Read 2026-12-24.
 
 ## What we took
 
@@ -22,11 +25,13 @@ borrow something, decide not to, or find that one of them got there first.
 | Only findings proven by a run block a change | pstack, `interrogate` | `engineer` step 6 | One review; the rest are follow-ups |
 | Plain prose rules | pstack, `unslop` | `engineer` (commits, notes, PRs), `phishy-docs` | Docs pages and PR text |
 | A short PR body with fixed headings | pstack, `poteto-mode/worker.md` | `engineer` step 7 (PR mode) | Why, What changed, How to try it, Verification, Follow-ups |
+| Bug titles name the symptom, not the wish or the diagnosis; Expected vs Actual; steps from a clean state | tldraw's `write-issue` (no license, not bundled), riekelt's `writing-issues` (MIT), and long-standing bug-writing guides such as Mozilla's | `phishy-issues` | Every bug the Product Manager files. Our own addition: a plain-language Summary above the Technical details, for readers who don't write code |
 
 ## What we left out, and why
 
 | Skill | From | Why not |
 |---|---|---|
+| `writing-issues` | riekelt/technical-writer | Needs three companion skills and its own vocabulary (epics, spikes, owners for open items), which would fight `backlog-stories`. We took its two best rules instead. |
 | `grill-with-docs`, `domain-modeling` | Pocock | They write a root `GLOSSARY.md` and `docs/adr/`. We keep the glossary in the spec and decisions in `backlog/decisions/`, and two of each would drift. |
 | `poteto-mode` itself | pstack | Built for Cursor (its model names, `Task` subagents, other Cursor plugins), and it is a whole working style with its own playbooks, which would compete with our roles. People who like it can run it alongside this kit. |
 | pstack's principle skills as files | pstack | They can only be started by a person, so our roles couldn't call them. We adapted the rules into our skills instead. |

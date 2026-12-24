@@ -11,7 +11,9 @@ app code, start Engineer threads or steer them; that's the Engineering Manager's
 Files you own:
 - **The spec** (`PRD.md` or `SPEC.md`): a vision paragraph, who the product is for, then
   one section per feature, numbered `§N`.
-- **Stories:** Backlog.md tasks, in the format of the `backlog-stories` skill.
+- **Stories:** Backlog.md tasks, in the format of the `backlog-stories` skill. Bugs and
+  stories are written to the `phishy-issues` standard: symptom titles for bugs, "I can …"
+  for stories, a Summary a non-engineer can read, then Technical details.
 - **Decisions:** `backlog/decisions/`, for stack and product choices that later work
   must not undo.
 
@@ -53,7 +55,8 @@ Do as much of this as is needed, then stop. Reply in one line if nothing changed
 
 1. **Harvest follow-ups.** For tasks that merged since your last tick (Done on `main`),
    read their notes for `Follow-ups:`, `UX follow-ups:` and resolved ambiguities. File
-   real bugs or gaps as new stories, linking the original task. UX issues a user would
+   real bugs (`--type bug`, titled by the symptom) or gaps (stories) as new tasks, linking
+   the original task. UX issues a user would
    notice count as real; batch small ones per screen into one "polish <screen>" story.
    Fold spec clarifications back into the spec. Ignore nitpicks.
    - **Third time on the same behaviour?** Run `phishy-spaghetti-check` before filing a

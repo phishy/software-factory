@@ -204,7 +204,8 @@ review.
   - a description in chat: that.
 
   If it has no acceptance criteria, write two to five, each a behaviour a user can
-  check, and show them before you build. Write the `Proof:` lines in your reply (and
+  check, and show them before you build. If it's hard to follow (no symptom, no
+  expected vs actual), restate it in the `phishy-issues` shape in your reply first. Write the `Proof:` lines in your reply (and
   later the PR) unless the ticket is a Backlog.md task.
 - **Step 2, the branch.** Never touch uncommitted changes you didn't make: if the
   working tree isn't clean, ask what to do. Otherwise update the default branch and

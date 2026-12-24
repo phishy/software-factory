@@ -17,4 +17,4 @@ Labels: `core` = the minimum app everything else builds on (priority high), `bac
 - Move it to `Review` when every acceptance criterion holds (check them with `--check-ac`), tests pass, and the work is committed on its branch.
 - It becomes `Done` only once the branch is on main: set in the merge, or by the Engineering Manager after a PR merges. A dependency counts as met only when its task is Done on main.
 - If you stop partway, set it back to `To Do` and add a short *Built so far:* note (`--append-notes`).
-- New stories go in as new tasks (`backlog task create "I can …" -d "… Spec: SPEC.md §x" --ac "…" -l backlog,phase-N --dep task-…`), never into a markdown checklist.
+- New stories go in as new tasks (`backlog task create "I can …" --type feature -d "### Summary …" --ac "…" -l backlog,phase-N --dep task-…`), never into a markdown checklist. Bugs are titled by their symptom (`--type bug`). Titles and descriptions follow the `phishy-issues` skill: a plain-language Summary first, Technical details after.
