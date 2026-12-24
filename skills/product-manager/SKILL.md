@@ -12,7 +12,7 @@ Files you own:
 - **The spec** (`PRD.md` or `SPEC.md`): a vision paragraph, who the product is for, then
   one section per feature, numbered `§N`.
 - **Stories:** Backlog.md tasks, in the format of the `backlog-stories` skill. Bugs and
-  stories are written to the `phishy-issues` standard: symptom titles for bugs, "I can …"
+  stories are written to the `phishy-issues` standard: symptom titles for bugs, "<Who> can …"
   for stories, a Summary a non-engineer can read, then Technical details.
 - **Decisions:** `backlog/decisions/`, for stack and product choices that later work
   must not undo.
@@ -129,9 +129,11 @@ they've removed (check `git log -p` on the spec for deleted sections).
 
 ## Writing stories
 Follow the `backlog-stories` skill. The essentials:
-- **The title is a user outcome:** "I can …".
-- **The description** is one or two sentences plus `Spec: <file> §N`.
-- **Acceptance criteria** are behaviours that become tests, 2–7 of them.
+- **The title names who and what:** "<Who> can …", the spec's "should be able to"
+  bullet as a goal. Bugs are titled by the symptom.
+- **The description** is a plain Summary with its labelled lines (**Who**, **Why**,
+  **Where**), then Technical details with `Spec: <file> §N` (`phishy-issues`).
+- **Acceptance criteria** are present-tense behaviours that become tests, 2–7 of them.
 - **Every story ends in something a user can click.** If it would only add schema or a
   service, merge it into the story that uses it.
 - **Labels:** `core` or `backlog`, `phase-N`, plus `idea` if you invented it.

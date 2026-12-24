@@ -11,21 +11,22 @@ holds the details; tasks hold *what a user can do* and *how we know it works*.
 Never keep the backlog as a markdown checklist.
 
 ## Story format (one task = one story = one branch)
-Titles, descriptions and acceptance criteria follow the `phishy-issues` skill: a bug is
-titled by its symptom, a feature by who can do what, and every description has a
-plain-language **Summary** above its **Technical details**, so people who don't read
-code can follow the backlog too.
+Titles, descriptions and acceptance criteria follow the `phishy-issues` skill, so
+people who don't read code can follow the backlog too. In short:
 - **Type:** `--type feature` for a story, `--type bug` for something that works wrong
-  today (security holes included), `--type task` for work no user sees.
-- **Title:** a story is a user outcome, "I can …" (or "<role> can …"), never a technical
-  step ("Migration: add X", "Create FooService"). A bug is the symptom, present tense:
-  "Saving a draft with an emoji in its title loses the draft", not what it should do.
-- **Description:** `### Summary` (who, what they can do or what goes wrong, why it
-  matters; plain words), for a bug **Expected**/**Actual** and `### Steps to reproduce`,
-  then `### Technical details` with `Spec: <doc> §x.y`, and for a bug the cause (marked
-  "Suspected" until proven) and where it is.
-- **Acceptance criteria:** behaviour, not code. One `--ac` per check; each becomes a
-  feature test. 2–7 of them. A bug's first one is its symptom gone.
+  today (security holes included), `--type task` for work no user sees, `--type spike`
+  for a decision.
+- **Title:** a story is `<Who> can <do what>`, the spec's "should be able to" bullet
+  as a goal ("Members can start their usual timers with one click"), never a technical
+  step ("Migration: add X"). A bug is the symptom, present tense, with who and when:
+  "Saving a draft with an emoji in its title loses the draft", never what it should do.
+- **Description:** `### Summary` (a plain sentence, then the labelled lines: **Who**,
+  **Why**, **Where** for a story; **Who**, **When**, **Impact**, **Expected**, **Actual**
+  for a bug), then `### Technical details` (steps to reproduce, cause marked
+  "Suspected" until proven, where, approach, `Spec: <doc> §x.y`).
+- **Acceptance criteria:** present tense, true once done, behaviour not code. One
+  `--ac` per check; each becomes a feature test. 2–7 of them. A bug's first one is its
+  symptom gone. "Tests pass" and "merged" aren't criteria.
 - **Labels:** `core` (the minimum app everything else builds on) or `backlog`, plus
   `phase-N` matching the spec section.
 - **Dependencies:** `--dep` only on stories whose feature this one truly needs.
@@ -33,16 +34,16 @@ code can follow the backlog too.
   story would only add schema or a service, merge it into the story that uses it.
 
 ```sh
-backlog task create "I can start my usual tasks with one click" --type feature \
-  -d $'### Summary\nPeople who track the same few tasks every day can save a timer as a favorite and start it again with one click, instead of retyping it.\n\n### Technical details\nSpec: PRD.md §6.7. Favorites are per user.' \
-  --ac "starting a favorite stops any running timer" \
-  --ac "shortcuts are ignored while typing" \
+backlog task create "Members can start their usual timers with one click" --type feature \
+  -d $'### Summary\nMembers can save a timer as a favorite and start it again with one click.\n\n**Who:** members who track the same few tasks every day.\n**Why:** today they retype the same timer names every morning.\n**Where:** the top bar, next to the running timer.\n\n### Technical details\n**Approach:** per member, at most 10, ordered by drag.\n**Spec:** PRD.md §6.7' \
+  --ac "Clicking a favorite starts it and stops any running timer." \
+  --ac "Favorite shortcuts are ignored while typing." \
   -l backlog,phase-8 --dep task-5,task-6
 
 backlog task create "Saving a draft with an emoji in its title loses the draft" --type bug \
-  -d $'### Summary\nAnyone who puts an emoji in a draft\'s title loses everything they wrote when they save. It happens every time.\n\n**Expected:** the draft saves with its title.\n**Actual:** the editor closes and the draft is gone.\n\n### Steps to reproduce\n1. New draft, title "Launch 🚀".\n2. Type a paragraph, press Save.\n\n### Technical details\n**Cause:** Suspected: the title column isn\'t utf8mb4.\n**Where:** database/migrations/…_create_drafts_table.php' \
-  --ac "a draft whose title has an emoji saves and reopens with its title and body" \
-  --ac "a draft that fails to save keeps its text in the editor and shows why" \
+  -d $'### Summary\nPressing Save on a draft whose title has an emoji throws the draft away.\n\n**Who:** anyone writing drafts.\n**When:** every time the title has an emoji.\n**Impact:** the whole draft is lost.\n**Expected:** the draft saves with its title.\n**Actual:** the editor closes and the draft is gone.\n\n### Technical details\n**Steps to reproduce:**\n1. New draft, title "Launch 🚀".\n2. Type a paragraph, press Save.\n\n**Cause:** Suspected: the title column isn\'t utf8mb4.' \
+  --ac "A draft whose title has an emoji saves and reopens with its title and text." \
+  --ac "A draft that fails to save keeps its text in the editor and says why." \
   -l backlog
 ```
 Use real newlines in `-d` (`$'…'`); commas inside one `--ac` are fine.

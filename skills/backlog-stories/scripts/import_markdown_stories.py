@@ -3,7 +3,7 @@
 
 Format read:
   ## Phase N: Name (PRD §x.y)
-  - [ ] **I can do the thing.** One or two sentences.
+  - [ ] **Members can do the thing.** One or two sentences.
     *Built so far:* optional note            (for [~] items)
     - Done when: first check; second check; third check.
 
