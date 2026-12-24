@@ -17,6 +17,7 @@ file issues, triage them and check they're fixed. The top half is written for th
 | **Bug** | Something works wrong. Security holes are bugs. | The symptom: what goes wrong, for whom, when |
 | **Feature** | Someone can't do something yet | Who can do what: "I can …", "Admins can …" |
 | **Task** | Work no user sees: an upgrade, a cleanup, infrastructure | The work, as an imperative: "Upgrade Postgres to 17" |
+| **Decision** | A choice someone has to make before work can start | The question: "Decide whether custom domains need proof of ownership" |
 
 If people can already do it and it goes wrong, it's a bug, even when the fix is big.
 
@@ -73,6 +74,11 @@ Spec: <doc> §x. Approach notes, constraints, what's out of scope, related issue
 **Summary:** why now, and what changes for anyone (often "nothing you'll see").
 **Technical details:** what to do and where.
 
+### Decision
+**Summary:** what has to be decided, why it matters in plain words, the options, and
+who decides. **Technical details:** the evidence for each option. The acceptance
+criterion is the decision recorded where the project keeps its decisions.
+
 ### Writing the Summary
 - Would a support person, a designer or the CEO understand it? No file names, code,
   config keys or internal jargon. Name things the way the product's screens do.
@@ -112,7 +118,8 @@ criteria's meaning (don't drop or reorder checked ones). Once work has started, 
 scope changes as a dated note instead of silently changing what Done means.
 
 ## In the tracker
-- **Backlog.md:** title as the `backlog task create` argument, `--type bug|feature|task`,
+- **Backlog.md:** title as the `backlog task create` argument, `--type bug|feature|task`
+  (`spike` for a decision),
   the body in `-d` with real newlines (`$'…'`), one `--ac` per criterion. The task file
   already uses `##` for its own sections, so use `###` for Summary, Steps to reproduce
   and Technical details there.
