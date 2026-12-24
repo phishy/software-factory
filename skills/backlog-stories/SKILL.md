@@ -21,8 +21,8 @@ people who don't read code can follow the backlog too. In short:
   step ("Migration: add X"). A bug is the symptom, present tense, with who and when:
   "Saving a draft with an emoji in its title loses the draft", never what it should do.
 - **Description:** `### Summary` (a plain sentence, then the labelled lines: **Who**,
-  **Why**, **Where** for a story; **Who**, **When**, **Impact**, **Expected**, **Actual**
-  for a bug), then `### Technical details` (steps to reproduce, cause marked
+  **Why**, **Where** for a story; **Who**, **When**, **Severity**, **Expected**, **Actual**
+  for a bug), then `### Technical details` (steps to reproduce, environment, evidence, cause marked
   "Suspected" until proven, where, approach, `Spec: <doc> §x.y`).
 - **Acceptance criteria:** present tense, true once done, behaviour not code. One
   `--ac` per check; each becomes a feature test. 2–7 of them. A bug's first one is its
@@ -41,7 +41,7 @@ backlog task create "Members can start their usual timers with one click" --type
   -l backlog,phase-8 --dep task-5,task-6
 
 backlog task create "Saving a draft with an emoji in its title loses the draft" --type bug \
-  -d $'### Summary\nPressing Save on a draft whose title has an emoji throws the draft away.\n\n**Who:** anyone writing drafts.\n**When:** every time the title has an emoji.\n**Impact:** the whole draft is lost.\n**Expected:** the draft saves with its title.\n**Actual:** the editor closes and the draft is gone.\n\n### Technical details\n**Steps to reproduce:**\n1. New draft, title "Launch 🚀".\n2. Type a paragraph, press Save.\n\n**Cause:** Suspected: the title column isn\'t utf8mb4.' \
+  -d $'### Summary\nPressing Save on a draft whose title has an emoji throws the draft away.\n\n**Who:** anyone writing drafts.\n**When:** every time the title has an emoji.\n**Severity:** critical: the whole draft is lost.\n**Expected:** the draft saves with its title.\n**Actual:** the editor closes and the draft is gone.\n\n### Technical details\n**Steps to reproduce:**\n1. New draft, title "Launch 🚀".\n2. Type a paragraph, press Save.\n\n**Cause:** Suspected: the title column isn\'t utf8mb4.' \
   --ac "A draft whose title has an emoji saves and reopens with its title and text." \
   --ac "A draft that fails to save keeps its text in the editor and says why." \
   -l backlog
