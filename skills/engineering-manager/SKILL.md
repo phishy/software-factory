@@ -28,7 +28,12 @@ archive). Say which ones are still running.
 
 ## One tick
 0. **With `Landing: pull requests`** (see the Project workflow section):
-   - `git -C <main> pull --rebase` first, so PRs merged on the server count as Done.
+   - `git -C <main> pull --rebase` first, so PRs merged on the server reach `main`.
+   - **Finish merged stories.** For each task whose file on main says `status: Review`
+     and whose PR has merged (`gh pr list --state merged --head task/<slug>`), run
+     `backlog task edit <id> -s Done` and commit only `backlog/`: `Done: …`. Engineers
+     in PR mode leave their task in Review because a person merges; this is where it
+     becomes Done.
    - After you commit backlog changes, push `main`. If the remote refuses (a protected
      branch), push them to a `backlog-updates` branch instead, keep one PR open for it,
      and say so in your reply.
@@ -41,7 +46,7 @@ archive). Say which ones are still running.
    stories are left, leave it to the Product Manager. Never write stories yourself.
 3. **Eligible** = `To Do` tasks (`backlog task list -s "To Do" --plain`) whose
    dependencies are all Done *on main*. The CLI also reads other branches, so it can
-   show a task as Done before its branch has merged. A dependency counts only when its
+   show a task as Review or Done before its branch has merged. A dependency counts only when its
    file on main says `status: Done` (`grep '^status' backlog/tasks/task-<n>\ -*`) and
    its `task/*` branch is gone. Follow
    `backlog/docs/How-to-work-this-backlog.md` (core before feature backlog). Also judge

@@ -27,7 +27,8 @@ the spec. Read `backlog/docs/How-to-work-this-backlog.md` before picking up work
 
 - See what's next: `backlog task list -s "To Do" --plain`; read a story: `backlog task <id> --plain`.
 - Starting a story: `backlog task edit <id> -s "In Progress"`. Finishing: check every
-  acceptance criterion (`--check-ac <n>`) and set `-s Done` in the same branch as the code.
+  acceptance criterion (`--check-ac <n>`) and set `-s Review` in the same branch as the code.
+  It becomes `Done` when the branch merges into main.
 - Add new stories as tasks (`backlog task create ...`), never as a markdown checklist.
 
 ## After merging (or pulling) into any branch

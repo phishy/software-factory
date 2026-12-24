@@ -80,7 +80,7 @@ local databases.
 
 ## 4. UX pass (stories that change the UI)
 If the story adds or changes anything a user sees, check it once against the Web
-Interface Guidelines before you mark it Done:
+Interface Guidelines before you move it to Review:
 - Use the `web-design-guidelines` skill (bundled with this plugin) on the views and
   components you changed.
 - **Fix what a user would feel:**
@@ -111,7 +111,7 @@ Interface Guidelines before you mark it Done:
 - If your fixes change how a screen looks, retake its docs screenshots.
 - Skip this step for stories with no UI, such as an API or a background job.
 
-## 5. Prove it works, then mark the task Done (on this branch)
+## 5. Prove it works, then move the task to Review (on this branch)
 Check each "Proof:" line from step 1 against the real thing, not a stand-in:
 - Run the app from this worktree (or a browser test that drives it), do what the story
   says as a user would, and read the actual result on screen or in the database.
@@ -120,9 +120,15 @@ Check each "Proof:" line from step 1 against the real thing, not a stand-in:
 - If you can't run the app here, say so in the task notes instead of claiming it works.
 
 Then:
-`backlog task edit <ID> --check-ac 1 --check-ac 2 … -s Done` (every AC), plus
+`backlog task edit <ID> --check-ac 1 --check-ac 2 … -s Review` (every AC), plus
 `--append-notes "…"` for any spec ambiguity you resolved and how. Commit with the code.
 Don't edit other tasks.
+
+Review means built and proven on this branch, not yet on `main`; Done means merged.
+The board reads every branch, so with Done on an unmerged branch the user saw stories
+as finished that they couldn't click yet, and dependents looked ready too early. If
+`backlog/config.yml`'s `statuses` has no `"Review"` (repos set up before it existed), add
+it before `"Done"` in the same commit; the CLI refuses a status that isn't listed.
 
 ## 6. Review once, then ship
 **The bar in this skill is the whole bar.** Add no review round, sign-off or check on
@@ -148,7 +154,9 @@ Read the `Landing:` line in the Project workflow section. `merge` (or no line): 
 
 ### Merge
 1. `git merge main` into your branch. In `backlog/tasks/`, keep main's files plus your
-   task as Done. Run the project's "After merging" sync command and the test suite.
+   task. Run the project's "After merging" sync command and the test suite, then set
+   your task Done (`backlog task edit <ID> -s Done`) and commit: it becomes Done in the
+   same merge that puts it on main.
 2. Merge into main from the main checkout: `git -C "$MAIN" merge --no-ff task/<slug>`.
    Don't push unless the project says to. If uncommitted `backlog/` edits in `$MAIN`
    block the merge, commit them first (`git -C "$MAIN" add backlog && git -C "$MAIN"
@@ -159,7 +167,7 @@ Read the `Landing:` line in the Project workflow section. `merge` (or no line): 
 
 ### Pull request
 1. `git fetch origin && git merge origin/main` into your branch. In `backlog/tasks/`,
-   keep main's files plus your task as Done. Run the "After merging" sync command and
+   keep main's files plus your task in Review. Run the "After merging" sync command and
    the test suite.
 2. `git push -u origin task/<slug>`, then open the PR ready for review, never as a
    draft: `gh pr create --base main --head task/<slug> --title "TASK-<id>: <story
@@ -174,8 +182,8 @@ Read the `Landing:` line in the Project workflow section. `merge` (or no line): 
 4. Wait for the PR's checks with whatever your harness offers (T3's
    `watch_pull_request`, or `gh pr checks <n> --watch`). Fix failures your change caused
    and push. If a check fails on `main` too, say so in a PR comment and leave it.
-5. **Don't merge.** A person reviews and merges. When the PR merges, the task's Done
-   status reaches `main` with it.
+5. **Don't merge.** A person reviews and merges. The task stays in Review until then;
+   the Engineering Manager marks it Done on `main` once the PR has merged.
 
 ## 8. Clean up
 `git -C "$MAIN" worktree remove --force <this worktree>`, then delete the local branch:
@@ -208,7 +216,8 @@ review.
   commands in the README, CONTRIBUTING, the package scripts (`package.json`,
   `composer.json`), a Makefile, and the CI config, which is the most reliable source
   for the test command.
-- **Step 5, Done.** Mark a Backlog.md task Done as usual. For a GitHub issue, put
+- **Step 5, Review.** Move a Backlog.md task to Review as usual; it becomes Done when
+  it merges (the Merge steps, or whoever merges the PR). For a GitHub issue, put
   `Closes #<n>` in the PR body. For Linear, put the ticket id in the branch name and PR
   title so Linear links them.
 - **Step 7, landing.** Follow the project's `Landing:` line if it has one. Otherwise open

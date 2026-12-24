@@ -108,6 +108,9 @@ Skip this step if the repo already has a spec. Otherwise:
 
 ### 4. Set up the repo (only what's missing; never overwrite)
 - **Backlog:** run `backlog init "<project name>" --defaults` if there's no `backlog/`.
+  Make sure `statuses` in `backlog/config.yml` reads `["To Do", "In Progress", "Review",
+  "Done"]` (edit the file; `backlog config set` can't change statuses). Review is built
+  on its branch but not yet merged.
   Add the rules doc from the `backlog-stories` skill
   (`references/how-to-work-this-backlog.md`) as `backlog/docs/How-to-work-this-backlog.md`,
   with the spec filename filled in.
@@ -176,7 +179,8 @@ Tell the user:
   `ux-heuristics`).
 
 ## Status
-- In flight: the `task/*` branches, and the tasks that are In Progress.
+- In flight: the `task/*` branches, and the tasks that are In Progress or in Review
+  (built, waiting to merge).
 - With `Landing: pull requests`: the open story PRs waiting for review (`gh pr list`,
   heads starting `task/`), and the drafts waiting for triage (`backlog draft list
   --plain`; promote one with `backlog draft promote <id>`).

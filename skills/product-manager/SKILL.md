@@ -61,13 +61,13 @@ Do as much of this as is needed, then stop. Reply in one line if nothing changed
      that two recent stories already patched. If its verdict is that the rule lives in
      several places, file **one** story that consolidates it where the check says it
      should live, instead of another patch.
-2. **Keep the queue full.** Count `To Do` stories whose dependencies are all Done or In
-   Progress. If there are fewer than twice the Engineering Manager's in-flight limit:
+2. **Keep the queue full.** Count `To Do` stories whose dependencies are all Done, in
+   Review or In Progress. If there are fewer than twice the Engineering Manager's in-flight limit:
    - write stories for spec sections that have none yet, in spec order;
    - if every section has stories, **invent** (below).
 3. **Groom.** Fix stories that aren't vertical slices: merge backend-only ones into the
    story that uses them, and split ones with more than about 7 ACs. Add dependencies
-   `--dep` misses. Never edit a task that is In Progress or Done.
+   `--dep` misses. Never edit a task that is In Progress, in Review or Done.
 4. **Checkups.** Run both when the core stories have all merged, and again after every
    10 more merged stories. Parallel Engineers make the app and its test suite grow fast;
    these catch the drift.

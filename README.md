@@ -163,6 +163,7 @@ stateDiagram-v2
     direction LR
     state "To Do" as todo
     state "In Progress" as wip
+    state "Review" as review
     state "PR open" as pr
     state "Draft" as draft
     state "Blocked" as blocked
@@ -171,8 +172,9 @@ stateDiagram-v2
     [*] --> draft: invented idea, PR mode
     draft --> todo: a person promotes it
     todo --> wip: Engineering Manager launches an Engineer
-    wip --> done: merge mode
-    wip --> pr: PR mode
+    wip --> review: built and proven on its branch
+    review --> done: merge mode, merged with it
+    review --> pr: PR mode
     pr --> done: a person merges
     wip --> blocked: can't finish
     blocked --> wip: someone unblocks it
@@ -188,7 +190,7 @@ flowchart TD
     c --> d{"Changes the UI?"}
     d -->|"yes"| e["4. UX pass<br/>guidelines, heuristics, copy"]
     d -->|"no"| f
-    e --> f["5. Prove it works in the running app<br/>mark the task Done"]
+    e --> f["5. Prove it works in the running app<br/>move the task to Review"]
     f --> g["6. Review once<br/>only proven findings block"]
     g --> h{"7. Land it"}
     h -->|"merge"| i["Merge into main and sync"]
@@ -215,7 +217,7 @@ flowchart TD
   users would feel and notes the rest. The Product Manager turns those notes into polish
   stories. It also runs a scored usability audit of the whole app once the core merges,
   and again every 10 stories.
-- **Prove it works.** Before a story is Done, the Engineer does what the story says in
+- **Prove it works.** Before a story goes to Review, the Engineer does what the story says in
   the running app and reads the real result. Passing tests alone don't count.
 - **Review once, then ship.** Every extra review pass finds more edge cases. A finding
   blocks only if it's proven by a failing test or a reproduction, or it's plainly a

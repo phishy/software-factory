@@ -33,7 +33,8 @@ Use real newlines in `-d` (`$'…'`); commas inside one `--ac` are fine.
 
 ## Set up a repo
 1. `npm i -g backlog.md` (or check `which backlog`), then `backlog init "<Project>"
-   --defaults` in the main checkout.
+   --defaults` in the main checkout, and set `statuses: ["To Do", "In Progress",
+   "Review", "Done"]` in `backlog/config.yml` (Review: built on its branch, not merged).
 2. Copy [references/how-to-work-this-backlog.md](references/how-to-work-this-backlog.md)
    into the repo with `backlog doc create "How to work this backlog" -l guide -c "$(cat …)"`
    and adjust the core/backlog split to the project.
