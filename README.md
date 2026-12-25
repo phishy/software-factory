@@ -42,7 +42,7 @@ then runs a small product team of agents that keeps shipping a working app to `m
 |---|---|---|---|
 | **Product Manager** | `product-manager` | Decides what to build: writes the spec, invents ideas once the spec runs out, turns them into stories, and files follow-ups from merged work. | A loop every 20 minutes |
 | **Engineering Manager** | `engineering-manager` | Decides who builds what, when: keeps N stories in flight and launches one Engineer thread and git worktree per story. | A loop every minute |
-| **Engineer** | `engineer` | Builds one story as a vertical slice with tests, reviews once, then merges into `main` or opens a PR (your choice), syncs, then removes its worktree and archives its thread. | One T3 thread per story, or [your own session](#use-the-engineer-without-the-factory) |
+| **Engineer** | `engineer` | Builds one story as a vertical slice with tests, reviews once, then merges into `main`, waits for your review, or opens a PR (your choice), syncs, then removes its worktree. Its thread is archived once the story merges, by whoever merges it. | One T3 thread per story, or [your own session](#use-the-engineer-without-the-factory) |
 
 Your session is the factory floor: it runs both loops, so the Product Manager and
 Engineering Manager don't get threads of their own. `/factory` renames it

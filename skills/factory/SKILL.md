@@ -205,7 +205,8 @@ Keep it to a short table and one or two sentences.
 
 ## Pause
 - Delete both jobs (`CronDelete`, or `mcp__t3-code__delete_scheduled_task`).
-- Running Engineer threads finish on their own: they review, merge, clean up and archive.
+- Running Engineer threads finish on their own: they review and land (merge, wait in
+  Review, or open a PR), clean up, and archive once merged.
 - List them, and say that "resume" restarts the loops.
 - If the user says to stop now, interrupt nothing without asking first.
 
@@ -230,6 +231,9 @@ With `Landing: review`, a person asks to land one story ("land TASK-12") or all 
 3. `git -C <main> merge --no-ff task/<slug>`, then the sync command in `<main>`, then
    `git -C <main> branch -d task/<slug>` and remove the worktree. Don't push unless the
    project says to.
+4. Archive the story's Engineer thread: the `engineering-manager` skill's **Archiving a
+   story's thread**. Do the same whenever a story lands some other way (a person merged
+   it by hand, or asked you to): a merged story's thread never stays open.
 - If the merge would touch uncommitted files in `<main>` that aren't `backlog/`, or the
   tests fail, stop with that story: leave it in Review, say why, and go on to the next.
   Never commit, stash or discard someone else's uncommitted files.

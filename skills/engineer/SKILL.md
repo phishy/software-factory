@@ -202,8 +202,11 @@ deciding there is none.
 `git -C "$MAIN" worktree remove --force <this worktree>`, then delete the local branch:
 `git -C "$MAIN" branch -d task/<slug>` after a merge, or `-D` after opening a PR (the
 pushed branch and the PR stay). With `Landing: review`, keep the branch: it's what the
-person checks and what gets landed. Then archive this thread with `mcp__t3-code__t3_thread_organize`
-`{action: "archive"}` (no threadId).
+person checks and what gets landed. Then, **only if you merged** (`Landing: merge`), archive this thread with
+`mcp__t3-code__t3_thread_organize` `{action: "archive"}` (no threadId). With `review` or
+`pull requests`, leave it open: the person checking the story may have questions for you
+here, and whoever merges it archives the thread (the factory floor's **Land**, or the
+Engineering Manager once the PR has merged).
 
 ## Started by hand
 The steps above, with these changes. Everything about quality stays the same: proof per

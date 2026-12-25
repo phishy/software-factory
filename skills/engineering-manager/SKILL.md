@@ -33,7 +33,7 @@ archive). Say which ones are still running.
      and whose PR has merged (`gh pr list --state merged --head task/<slug>`), run
      `backlog task edit <id> -s Done` and commit only `backlog/`: `Done: …`. Engineers
      in PR mode leave their task in Review because a person merges; this is where it
-     becomes Done.
+     becomes Done. Then archive the story's thread (below).
    - After you commit backlog changes, push `main`. If the remote refuses (a protected
      branch), push them to a `backlog-updates` branch instead, keep one PR open for it,
      and say so in your reply.
@@ -68,7 +68,17 @@ archive). Say which ones are still running.
      task/<slug>. <Notes: which related stories are running in parallel and what not
      to build because they own it.>
      ```
-7. Reply with one line per launch: task id, name, thread link.
+7. Record each thread on its task: `backlog task edit <id> --append-notes "Thread:
+   <threadId>"` (the id `t3_thread_launch` returned), and commit only `backlog/`. Whoever
+   merges the story uses it to archive the thread.
+8. Reply with one line per launch: task id, name, thread link.
+
+## Archiving a story's thread
+To archive a story's thread: take the id from the task's `Thread:` note; if there's none
+(stories started before the note existed), find it with `mcp__t3-code__t3_thread_list`
+`{titleContains: "Task: "}` and pick the one whose title or worktree branch matches the
+story. Then `mcp__t3-code__t3_thread_organize` `{action: "archive", threadId}`. Skip a
+thread that's still running and say so.
 
 ## When the user asks "why can't I see anything?"
 Check what actually merged (`git log`), whether the dev app is synced (the project's
