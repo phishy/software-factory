@@ -11,11 +11,17 @@ nobody acts on.
 
 ## 1. Run it on the strongest model, in its own thread
 Missing a hole costs more than the tokens, so a sweep never runs on a small or fast model.
-- **Which model:** the project's `Security sweep:` line in its Project workflow section
-  (`Security sweep: <provider> <model>, effort <level>`), if it has one. Otherwise the
-  most capable model the harness offers, at its highest reasoning effort: in T3 Code,
-  read `mcp__t3-code__orchestrator_capabilities` and pick the top tier (for Claude, the
-  tier above Opus when it's listed; for Codex, the newest GPT at the highest effort).
+- **Which model:** the strongest one from the provider the person is already using
+  (the one running this session: Claude, OpenAI, Gemini or whatever else), at its
+  highest reasoning effort. Stay with their provider: they chose it, pay for it, and may
+  have no account anywhere else. In T3 Code, read
+  `mcp__t3-code__orchestrator_capabilities`: the `inheritedProviderInstanceId` is theirs,
+  and its newest top-tier model and highest effort value are the pick. Model names
+  change; read the list every time instead of remembering one.
+- **A project can choose instead** with a `Security sweep:` line in its Project workflow
+  section (`Security sweep: <provider> <model>, effort <level>`), for a team that wants
+  one model for every sweep, or a second opinion from another provider. Only use a
+  provider that line names or the person asks for.
 - **In T3 Code:** if you aren't already that model, launch a top-level thread for the
   sweep instead of doing it here: `mcp__t3-code__t3_thread_launch` with title `Security
   sweep: <scope>`, `modelSelection` set to that model and effort, workspaceStrategy
