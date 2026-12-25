@@ -183,7 +183,8 @@ Tell the user:
 - skills that are always there on request: "make a launch video"
   (`phishy-marketing-videos`), "grill me on <feature>" (`grilling`, before the Product
   Manager writes its stories), "is this spaghetti?" (`phishy-spaghetti-check`), "why is
-  the suite slow?" (`phishy-test-health`) and "review my UI" (`web-design-guidelines`,
+  the suite slow?" (`phishy-test-health`), "run a security sweep" (`phishy-security-sweep`,
+  in its own thread on the strongest model) and "review my UI" (`web-design-guidelines`,
   `ux-heuristics`).
 
 ## Status

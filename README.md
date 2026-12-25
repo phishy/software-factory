@@ -257,6 +257,7 @@ Every skill has a role that reaches for it. You can also ask for any of them dir
 | `grilling` (by Matt Pocock, bundled) | Interviews you in rounds of numbered questions, each with a recommended answer, until nothing is left assumed. It looks facts up itself and only asks you for decisions. | `/factory`'s product questions; on request, "grill me on <feature>" before the Product Manager writes its stories |
 | `phishy-spaghetti-check` | Asks whether a behavior still lives in one place. It diagnoses only. | The Engineer before patching something already fixed twice; the Product Manager before filing a third bug about the same behavior |
 | `phishy-test-health` | Keeps the test suite fast and worth running. | The Product Manager's checkups: after the core merges, then every 10 stories |
+| `phishy-security-sweep` | Sweeps the app for security holes in its own thread on the strongest model, proves what it can, and files each hole as a bug (quietly when the repo is public). | On request: "run a security sweep" |
 | `phishy-marketing-videos` | Product videos recorded from the real app and composed with Remotion. | On request. The Product Manager offers it once after the core ships. |
 
 The checkups record their results in `backlog/docs/ux-audit.md` and
