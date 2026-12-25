@@ -10,6 +10,10 @@ can click in the running dev app (here: http://localhost:8000).
 
 Landing: merge
 
+(`merge`: Engineers merge their own stories. `review`: they stop in Review and a person
+says "land TASK-12" on the factory floor. `pull requests`: each opens a PR for a person to
+merge. Change it with "landing: review" on the factory floor.)
+
 ## Set up a fresh worktree
 
 ```sh

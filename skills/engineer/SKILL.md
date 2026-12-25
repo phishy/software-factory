@@ -149,8 +149,21 @@ Manager turns real ones into stories) and go to merge.
 Re-review only if your fixes were large (a redesign, not a patch).
 
 ## 7. Land it
-Read the `Landing:` line in the Project workflow section. `merge` (or no line): follow
-**Merge** below. `pull requests`: follow **Pull request**.
+Read the project's `Landing:` line: in the Project workflow section (`CLAUDE.md` or
+`AGENTS.md`), else in `backlog/docs/How-to-work-this-backlog.md`. Look in both before
+deciding there is none.
+- `merge` (or no line anywhere): follow **Merge** below.
+- `review`: follow **Wait for review**.
+- `pull requests`: follow **Pull request**.
+
+### Wait for review
+1. `git merge main` into your branch. In `backlog/tasks/`, keep main's files plus your
+   task in Review. Run the project's "After merging" sync command and the test suite,
+   and commit.
+2. **Don't merge.** A person checks the branch and says "land TASK-<id>" on the factory
+   floor (the `factory` skill's **Land**), which runs the Merge steps for you. Say in
+   your last message how to try it: the page, and the scenario or login that shows it.
+3. In step 8, remove the worktree but keep the branch.
 
 ### Merge
 1. `git merge main` into your branch. In `backlog/tasks/`, keep main's files plus your
@@ -188,7 +201,8 @@ Read the `Landing:` line in the Project workflow section. `merge` (or no line): 
 ## 8. Clean up
 `git -C "$MAIN" worktree remove --force <this worktree>`, then delete the local branch:
 `git -C "$MAIN" branch -d task/<slug>` after a merge, or `-D` after opening a PR (the
-pushed branch and the PR stay). Then archive this thread with `mcp__t3-code__t3_thread_organize`
+pushed branch and the PR stay). With `Landing: review`, keep the branch: it's what the
+person checks and what gets landed. Then archive this thread with `mcp__t3-code__t3_thread_organize`
 `{action: "archive"}` (no threadId).
 
 ## Started by hand

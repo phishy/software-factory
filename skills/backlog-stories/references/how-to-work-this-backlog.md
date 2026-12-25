@@ -15,6 +15,6 @@ Labels: `core` = the minimum app everything else builds on (priority high), `bac
 
 - Starting: `backlog task edit <id> -s "In Progress"` and note the branch (`--append-notes "Branch: task/<slug>"`).
 - Move it to `Review` when every acceptance criterion holds (check them with `--check-ac`), tests pass, and the work is committed on its branch.
-- It becomes `Done` only once the branch is on main: set in the merge, or by the Engineering Manager after a PR merges. A dependency counts as met only when its task is Done on main.
+- It becomes `Done` only once the branch is on main: set in the merge (by the Engineer with `Landing: merge`, by the factory floor's **Land** with `Landing: review`), or by the Engineering Manager after a PR merges. A dependency counts as met only when its task is Done on main.
 - If you stop partway, set it back to `To Do` and add a short *Built so far:* note (`--append-notes`).
 - New stories go in as new tasks (`backlog task create "<Who> can …" --type feature -d "### Summary …" --ac "…" -l backlog,phase-N --dep task-…`), never into a markdown checklist. Bugs are titled by their symptom (`--type bug`). Titles, descriptions and criteria follow the `phishy-issues` skill: a plain-language Summary with its labelled lines (Who, Why, Where; for a bug Who, When, Severity, Expected, Actual), then Technical details; criteria in the present tense.

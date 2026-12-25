@@ -20,7 +20,9 @@ a Claude Code tool, use the Codex equivalent from the table in
 [references/agents.md](references/agents.md): loops, the stack question, and code review
 differ; T3's thread tools are the same in both.
 
-Parse the request: **start** (the default), **status**, **pause**, or **resume**.
+Parse the request: **start** (the default), **status**, **pause**, **resume**, **land**
+("land TASK-12", "land everything reviewed") or **landing** ("landing: review", "stop
+auto-merging", "let engineers merge again").
 
 ## Start
 
@@ -99,10 +101,16 @@ Skip this step if the repo already has a spec. Otherwise:
     (`gh auth status`); if either is missing, say so and offer the other mode.
   - **Merge automatically:** Engineers merge into `main` themselves and ideas go straight
     onto the board. Recommend it for a solo repo.
+  - **Wait for review:** Engineers stop with their story in Review on its branch; a
+    person tries it and says "land TASK-12" here, and the factory floor merges it
+    locally. For a solo repo where someone wants to check each story first, or when
+    `main` usually holds uncommitted work the merges would touch.
 
-  Record the answer as an accepted decision (`Landing: pull requests` or `Landing:
-  merge`) and put the same line under **Parallel story work** in the Project workflow
-  section. Every role reads that line; no line means merge.
+  Record the answer as an accepted decision (`Landing: merge`, `Landing: review` or
+  `Landing: pull requests`) and put the same line, on a line of its own, under
+  **Parallel story work** in the Project workflow section. Every role reads that one
+  line; no line means merge. Keep exactly one: a second, different rule elsewhere (in
+  the backlog rules doc, say) left Engineers merging some stories and not others.
 - **Don't scaffold here.** Creating the app (`laravel new` with the chosen starter kit) is
   the first core story, built by an Engineer like any other.
 
@@ -181,6 +189,8 @@ Tell the user:
 ## Status
 - In flight: the `task/*` branches, and the tasks that are In Progress or in Review
   (built, waiting to merge).
+- The `Landing:` mode, and with `Landing: review` the stories waiting to be landed: in
+  Review with their `task/` branch still there.
 - With `Landing: pull requests`: the open story PRs waiting for review (`gh pr list`,
   heads starting `task/`), and the drafts waiting for triage (`backlog draft list
   --plain`; promote one with `backlog draft promote <id>`).
@@ -201,6 +211,29 @@ Keep it to a short table and one or two sentences.
 
 ## Resume
 Run Start step 6, then report.
+
+## Landing (change the setting)
+Find the `Landing:` line (the Project workflow section, else the backlog rules doc) and
+set it to `merge`, `review` or `pull requests`; if there's none, add it under **Parallel
+story work**. Remove any other wording that says how stories land, so there's one rule.
+Commit it on `main` (`Landing: <mode>`) so new worktrees see it. Running Engineers read
+it when they reach landing, so the change applies to them too. Pull requests need
+`origin` and a signed-in `gh`: check before switching to it.
+
+## Land
+With `Landing: review`, a person asks to land one story ("land TASK-12") or all of them
+("land everything reviewed"). For each, lowest number first, one at a time:
+1. Check it: its task on the branch says Review with every criterion checked, and
+   `git -C <main> merge-tree --write-tree main task/<slug>` reports no conflict.
+2. In a worktree on the branch: `git merge main`, the "After merging" sync command,
+   the test suite, then `backlog task edit <id> -s Done` and commit.
+3. `git -C <main> merge --no-ff task/<slug>`, then the sync command in `<main>`, then
+   `git -C <main> branch -d task/<slug>` and remove the worktree. Don't push unless the
+   project says to.
+- If the merge would touch uncommitted files in `<main>` that aren't `backlog/`, or the
+  tests fail, stop with that story: leave it in Review, say why, and go on to the next.
+  Never commit, stash or discard someone else's uncommitted files.
+Report each story as landed or not, and why.
 
 ## Rules for the factory floor
 - Only the Product Manager writes the spec and stories. Only the Engineering Manager

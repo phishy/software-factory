@@ -40,7 +40,9 @@ archive). Say which ones are still running.
    - Count open story PRs (`gh pr list --json headRefName`, heads starting `task/`).
      If there are N or more, start nothing and reply that reviews are the bottleneck.
 1. **In flight** = `git -C <main> branch --list 'task/*'` (BLOCKED stories keep their
-   branch and still count). If ≥ N, reply in one short line and stop.
+   branch and still count; so do stories waiting to be landed with `Landing: review`).
+   If ≥ N, reply in one short line and stop; if most of them are waiting to be landed,
+   say that landing is the bottleneck ("land everything reviewed" on the factory floor).
 2. **Inbox:** if someone wrote stories in a markdown file again (e.g. `TASKS.md`), import
    them with the backlog-stories skill first, then delete the file. If no eligible
    stories are left, leave it to the Product Manager. Never write stories yourself.

@@ -16,7 +16,8 @@ then runs a small product team of agents that keeps shipping a working app to `m
    said enough.
 3. **It asks about the stack and how work lands.** Defaults: Laravel, Inertia + React +
    shadcn/ui, Postgres (SQLite locally), Pest, Mintlify docs. Finished work lands as
-   **pull requests** (teams) or **auto-merges** (solo).
+   **pull requests** (teams), **auto-merges** (solo), or **waits for review** (solo, you
+   check each story first).
 4. **It sets up the repo:** a spec (`PRD.md`), a Backlog.md backlog of user stories,
    recorded decisions, and workflow rules in `CLAUDE.md`, all committed.
 5. **It starts the team:**
@@ -112,6 +113,11 @@ are already set up and in Engineer worktrees.
    - **Pull requests**, for teams: each Engineer opens a PR for a person to review and
      merge, and invented ideas wait as drafts until someone promotes them.
    - **Merge automatically**, for solo work: Engineers merge into `main` themselves.
+   - **Wait for review**, for solo work you want to check first: Engineers stop with the
+     story in Review on its branch, and `/factory land TASK-12` merges it locally.
+
+   It's one line in the Project workflow section (`Landing: merge`, `review` or
+   `pull requests`); `/factory landing review` switches it at any time.
 
    It records each answer as a decision. For an existing app it detects the stack
    instead. To change the defaults, edit
@@ -132,6 +138,9 @@ Other commands:
 - **`/factory status`:** what's in flight, merged, blocked and next.
 - **`/factory pause`:** stops new work; running Engineers finish and merge.
 - **`/factory resume`:** starts the loops again.
+- **`/factory landing <merge|review|pull requests>`:** changes how stories land.
+- **`/factory land TASK-12`** (or `land everything reviewed`): with `Landing: review`,
+  merges stories you've checked.
 
 You can steer at any time by editing the spec or the backlog (`backlog browser`). To
 veto an invented idea, delete its spec section or tasks.
@@ -174,6 +183,7 @@ stateDiagram-v2
     todo --> wip: Engineering Manager launches an Engineer
     wip --> review: built and proven on its branch
     review --> done: merge mode, merged with it
+    review --> done: review mode, a person says land it
     review --> pr: PR mode
     pr --> done: a person merges
     wip --> blocked: can't finish
@@ -195,8 +205,10 @@ flowchart TD
     g --> h{"7. Land it"}
     h -->|"merge"| i["Merge into main and sync"]
     h -->|"pull requests"| j["Open a PR and wait for checks"]
+    h -->|"review"| l["Stay in Review on the branch<br/>until a person says land it"]
     i --> k["8. Remove the worktree, archive the thread"]
     j --> k
+    l --> k
 ```
 
 ## Principles
